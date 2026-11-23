@@ -81,6 +81,9 @@ def plan_open(
         raise LiveBlocked("Контракт Walt сейчас недоступен")
     fee, slip = dec(contract["taker_fee_pct"]), dec(contract["price_slippage"])
     step, minimum = dec(contract["step_size"]), dec(contract["min_size_base"])
+    floor_quote = max(
+        dec(contract["min_size_quote"]), dec(getattr(risk, "min_position_quote", "0"))
+    )
     if not 0 <= fee < 1 or not 0 <= slip < 1 or step <= 0 or minimum <= 0:
         raise LiveBlocked("Некорректные ограничения контракта")
     sign = Decimal(1) if side == "long" else Decimal(-1)
@@ -168,8 +171,15 @@ def plan_open(
         if requested != requested.quantize(Decimal("0.01"), rounding=ROUND_FLOOR):
             raise LiveBlocked("Сумма маржи должна содержать не более двух знаков после запятой")
         amount = requested
+    if requested_amount in (None, ""):
+        # Automatic sizing must respect the configured floor; never silently
+        # increase risk to reach it. An explicit manual amount stays authoritative.
+        if amount < floor_quote:
+            raise LiveBlocked(
+                f"Минимум позиции {floor_quote} USDT не помещается в лимиты капитала и риска"
+            )
     worst_base = (amount / (1 + fee) / entry / step).to_integral_value(rounding=ROUND_FLOOR) * step
-    if worst_base < minimum or amount < dec(contract["min_size_quote"]):
+    if worst_base < minimum:
         raise LiveBlocked("Минимум Walt не помещается в лимиты доступного капитала и риска")
     if amount > dec(contract["max_size_quote"]) or amount > cash:
         raise LiveBlocked("Превышен лимит суммы")

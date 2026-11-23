@@ -457,6 +457,13 @@ def test_time_exit_and_protection_only_apply_to_owned_positions(live, monkeypatc
         assert service.snapshot()["automatic"] and not writes(client)
 
 
+def test_plan_open_enforces_minimum_position_quote(live):
+    service, _ = live
+    risk = replace(service.config.risk, min_position_quote=dec("1.2"))
+    plan = plan_open(contract(), "long", "100", "98", "106", "5", risk)
+    assert dec(plan["amount"]) >= dec("1.2")
+
+
 def test_actual_slippage_fees_and_side_are_applied_conservatively(live):
     service, _ = live
     c = contract()

@@ -51,6 +51,7 @@ class RiskConfig:
     max_drawdown_pct: Decimal = Decimal("0.05")
     max_notional_pct: Decimal = Decimal("0.4")
     reserve_quote: Decimal = Decimal("0.5")
+    min_position_quote: Decimal = Decimal("1.2")
     fee_rate: Decimal = Decimal("0.0009")
     slippage_bps: Decimal = Decimal("10")
     funding_hourly: Decimal = Decimal("0.0001")
@@ -313,6 +314,8 @@ def validate(cfg: Config) -> None:
         raise ValueError("Costs/reserve cannot be negative")
     if r.capital_limit <= 0 or r.manual_per_trade_pct <= 0:
         raise ValueError("Positive capital and manual risk budget required")
+    if r.min_position_quote <= 0 or r.min_position_quote > r.capital_limit:
+        raise ValueError("Minimum position must fit the allocated capital")
     if s.mode not in STRATEGY_MODES:
         raise ValueError("Unknown strategy mode")
     if r.fee_rate >= 1 or r.slippage_bps >= 1000 or r.funding_hourly >= 1:

@@ -270,7 +270,14 @@ def test_sizing_never_uses_another_positions_reserved_budget(portfolio):
     book = service._portfolio("SOL", read_prices=True)
     book.update(risk_left=dec("0.004"), notional_left=dec("0.5"))
     plan = plan_open(
-        client.contracts[1], "long", "100", "98", "106", "4.8", service.config.risk, **book
+        client.contracts[1],
+        "long",
+        "100",
+        "98",
+        "106",
+        "4.8",
+        replace(service.config.risk, min_position_quote=dec("0")),
+        **book,
     )
     assert dec(plan["estimated_risk"]) <= book["risk_left"]
     assert dec(plan["estimated_base"]) * dec("100.001") <= book["notional_left"]
@@ -308,6 +315,9 @@ def test_second_entry_uses_only_remaining_daily_loss_budget(portfolio):
     book = service._portfolio("SOL", read_prices=True)
     assert book["capital"] == dec("4.91")
     assert book["risk_left"] == dec("0.005")  # Remaining0.01 less existing risk0.005.
+    service.config = replace(
+        service.config, risk=replace(service.config.risk, min_position_quote=dec("0"))
+    )
     preview = service.prepare_open("SOL", "long", "98", "106")
     assert dec("0") < dec(preview["estimated_risk"]) <= dec("0.005")
     assert dec(preview["estimated_risk"]) + dec("0.005") <= dec("0.01")
