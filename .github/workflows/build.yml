@@ -34,7 +34,7 @@ jobs:
       - name: Archive application
         shell: pwsh
         run: Compress-Archive -Path dist/windows/BreakoutDesk -DestinationPath breakoutdesk-windows.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: breakoutdesk-windows
           path: breakoutdesk-windows.zip
