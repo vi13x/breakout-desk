@@ -16,7 +16,7 @@ _CATALOG = (
             "Объём, тело, ATR и закрытый тренд 5м",
         ],
         "exit_rules": ["SL от ATR", "TP по отношению прибыли к риску", "Лимит удержания"],
-        "parameters": {"lookback": 20, "volume_multiplier": "1.5", "reward_risk": "2.5"},
+        "parameters": {"lookback": 20, "volume_multiplier": "1.5", "reward_risk": "8"},
     },
     {
         "id": "trend_pullback",

@@ -179,6 +179,8 @@ Node в системе отсутствует; для локальной про�
   `autobot_preview` → `start_autobot` без отдельного модального подтверждения (проверки
   политики и готовности Walt сохранены). Код — `ui/product_ui.js::quickStart`,
   биндинг — `ui/app.js`, стиль — `.desk-quick-start` в `ui/styles.css`.
+- Увеличен целевой R strategy: `reward_risk` 2.5 → 8, добавлен фильтр `min_target_distance_pct = 0.02` (сигналы с TP ближе 2% не создаются). Код — `config.py`, `strategy.py::evaluate`, `strategy_catalog.py`, `config/paper.toml`.
+- Добавлены системный трей (`tray.py`, pystray+Pillow), сворачивание по X/minimize в трей и автозапуск с ноутбука (`autostart.py`, галка в настройках, RPC `set_tray_autostart`, флаг `--start-minimized`).
 - **Не предлагать снова веб/Mini App/браузер**, пока пользователь явно не попросит обратно.
 
 ---

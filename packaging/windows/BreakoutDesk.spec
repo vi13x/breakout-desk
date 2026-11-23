@@ -15,7 +15,7 @@ analysis = Analysis(
     pathex=[str(project / "src")],
     binaries=[(str(go_helper), "bin")], datas=assets,
     hookspath=[str(project / "packaging/windows/hooks")],
-    hiddenimports=collect_submodules("webview.platforms") + ["uvicorn.logging", "uvicorn.loops.asyncio", "uvicorn.protocols.http.h11_impl"],
+    hiddenimports=collect_submodules("webview.platforms") + ["uvicorn.logging", "uvicorn.loops.asyncio", "uvicorn.protocols.http.h11_impl", "pystray", "pystray._win32", "PIL", "PIL.Image"],
     excludes=["pytest", "_pytest", "setuptools", "wheel", "pkg_resources", "distutils", "_distutils_hack", "pip", "pip_audit", "matplotlib"], noarchive=False,
 )
 archive = PYZ(analysis.pure)

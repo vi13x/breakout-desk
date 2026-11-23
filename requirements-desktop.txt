@@ -1,4 +1,6 @@
 -r requirements-server.txt
 pywebview==6.2.1
+pystray==0.19.5
+pillow==13.0.0
 # Linux additionally needs an explicit renderer, e.g.:
 # python -m pip install 'pywebview[qt]==6.2.1'

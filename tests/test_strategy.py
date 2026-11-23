@@ -47,6 +47,12 @@ def test_short_confirmed(cfg):
     assert signals[-1].target < signals[-1].reference < signals[-1].stop
 
 
+def test_target_below_minimum_distance_is_rejected(cfg):
+    strict = replace(cfg.strategy, min_target_distance_pct=dec("0.99"))
+    strategy = BreakoutStrategy(strict)
+    assert all(strategy.add(c) is None for c in series())
+
+
 def test_wick_alone_is_not_breakout(cfg):
     strategy = BreakoutStrategy(cfg.strategy)
     rows = series()

@@ -77,6 +77,11 @@ class _Parser(argparse.ArgumentParser):
 
 def parse_arguments(argv=None):
     parser = _Parser(description="Breakout Desk: локальный терминал или защищённый пульт")
+    parser.add_argument(
+        "--start-minimized",
+        action="store_true",
+        help="Запустить окно сразу свёрнутым в системный трей",
+    )
     parser.add_argument("--data-dir", help="Отдельный пользовательский каталог данных")
     parser.add_argument("--gateway-bin", help="Путь к сетевому модулю Go")
     parser.add_argument("--miniapp-origin", default="", help="Публичный HTTPS-адрес Mini App")
@@ -209,6 +214,8 @@ class NativeApplication:
         self.discovery_roots = discovery_roots
         self.backend = self.server = self.owner = self.connection = self.window = None
         self.webview_profile = None
+        self._tray = None
+        self._tray_quit_requested = False
         self._remote = bool(options.connect)
         self._closed = False
         self._started = False
@@ -340,7 +347,8 @@ class NativeApplication:
             self.stage = "api_start"
             self.server.start()
             self.stage = "webview_import"
-            if self.view is None:
+            native_view = self.view is None
+            if native_view:
                 import webview
 
                 self.view = webview
@@ -359,8 +367,11 @@ class NativeApplication:
                 min_size=(1120, 760),
                 background_color="#0b0f17",
                 text_select=True,
+                hidden=self.options.start_minimized,
             )
             self.window.events.closed += self.close
+            if native_view and not self._remote:
+                self._setup_tray()
             self.stage = "webview_start"
             self.view.start(
                 self._start_runtime,
@@ -376,6 +387,36 @@ class NativeApplication:
             raise
         finally:
             self.close()
+
+    def _setup_tray(self):
+        from .tray import TrayIcon, icon_path
+
+        self._tray = TrayIcon(self._tray_show, self._tray_quit, icon_path())
+        self._tray.start()
+        self.window.events.minimized += self._tray_hide
+        self.window.events.closing += self._tray_closing
+
+    def _tray_hide(self):
+        if self.window is not None:
+            self.window.hide()
+
+    def _tray_show(self):
+        if self.window is not None:
+            self.window.restore()
+            self.window.show()
+
+    def _tray_quit(self):
+        self._tray_quit_requested = True
+        if self.window is not None:
+            self.window.destroy()
+
+    def _tray_closing(self):
+        if self._tray_quit_requested:
+            return True
+        if self._tray is not None:
+            self.window.hide()
+            return False
+        return True
 
     def close(self, *_args):
         with self._lock:
@@ -393,6 +434,8 @@ class NativeApplication:
             finally:
                 if self.owner is not None:
                     self.owner.close()
+                if self._tray is not None:
+                    self._tray.stop()
 
 
 def main(argv=None):

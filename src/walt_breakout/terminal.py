@@ -532,6 +532,7 @@ class TerminalApi:
             "trading_settings": self.trading_settings(),
             "executor": self._executor_state.snapshot(secure_available=self._secure_resume()),
             "network": self._network_snapshot(),
+            "tray_autostart": self.tray_autostart_status(),
             "manual_ideas": self._manual.list(),
             "exchange": self._exchange.snapshot(snapshot, live, market),
             "workbench": self._workbench.snapshot(),
@@ -1372,6 +1373,38 @@ class TerminalApi:
             }
         except (ValueError, RuntimeError, OSError):
             return {"ok": False, "message": "Проверьте токен, Chat ID и paper-профиль."}
+
+    def tray_autostart_status(self):
+        from . import autostart
+
+        return {
+            "ok": True,
+            "supported": autostart.supported(),
+            "enabled": autostart.status(),
+        }
+
+    def set_tray_autostart(self, enabled):
+        from . import autostart
+
+        try:
+            if not isinstance(enabled, bool):
+                raise ValueError("Некорректное значение")
+            if not autostart.supported():
+                return {"ok": False, "message": "Автозапуск доступен только в Windows"}
+            changed = autostart.enable() if enabled else autostart.disable()
+            if not changed:
+                return {"ok": False, "message": "Не удалось изменить автозапуск"}
+            return {
+                "ok": True,
+                "enabled": autostart.status(),
+                "message": (
+                    "При включении ноутбука приложение запустится в трее"
+                    if enabled
+                    else "Автозапуск отключён"
+                ),
+            }
+        except (OSError, RuntimeError, ValueError):
+            return {"ok": False, "message": "Не удалось изменить автозапуск"}
 
     def telegram_check(self, token="", chat_id=""):
         try:

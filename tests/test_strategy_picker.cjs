@@ -19,7 +19,7 @@ const items=[
  {id:'range_reversal',name:'Возврат от границы',category:'range',description:'Подтверждённый диапазон.',entry_rules:['Отбой у границы'],exit_rules:['Противоположная граница']},
  {id:'adaptive',name:'Адаптивный выбор',category:'adaptive',description:'Выбор подходящего сценария.',entry_rules:['Оценка режима'],exit_rules:['Ограничение риска']},
 ];
-const defaults={lookback:20,atr_period:14,ema_fast:9,ema_slow:21,volume_multiplier:'1.5',buffer_atr:'.1',stop_atr:'1.5',reward_risk:'2.5',min_atr_pct:'.001',max_atr_pct:'.05',min_body_fraction:'.5'};
+const defaults={lookback:20,atr_period:14,ema_fast:9,ema_slow:21,volume_multiplier:'1.5',buffer_atr:'.1',stop_atr:'1.5',reward_risk:'8',min_atr_pct:'.001',max_atr_pct:'.05',min_body_fraction:'.5'};
 const parameterResult=(mode='breakout',revision=0,parameters=defaults,editable=true)=>({ok:true,result:{mode,revision,parameters:{...parameters},defaults:{...defaults},editable,overridden:revision>0}});
 async function openParameters(f){f.nodes['strategy-parameters-details'].open=true;f.nodes['strategy-parameters-details'].ontoggle();await tick();}
 

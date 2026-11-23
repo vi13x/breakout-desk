@@ -72,6 +72,21 @@ class BreakoutStrategy:
         return self.evaluate(candle.symbol, candle.interval, candle.end_ms)
 
     def evaluate(self, symbol: str, interval: str, end_ms: int) -> Signal | None:
+        """Public entry point: enforce the minimum target distance on every lane."""
+        signal = self._evaluate(symbol, interval, end_ms)
+        if signal is None:
+            return None
+        cfg = self.config
+        distance = (
+            signal.target - signal.reference
+            if signal.side == "long"
+            else signal.reference - signal.target
+        )
+        if distance < signal.reference * cfg.min_target_distance_pct:
+            return None
+        return signal
+
+    def _evaluate(self, symbol: str, interval: str, end_ms: int) -> Signal | None:
         """Read-only evaluation as of a CLOSED bar; shared with UI diagnostics."""
         mode = getattr(self.config, "mode", "breakout")
         if mode == "auto_adaptive":

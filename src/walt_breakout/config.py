@@ -19,7 +19,8 @@ class StrategyConfig:
     volume_multiplier: Decimal = Decimal("1.5")
     buffer_atr: Decimal = Decimal("0.1")
     stop_atr: Decimal = Decimal("1.5")
-    reward_risk: Decimal = Decimal("2.5")
+    reward_risk: Decimal = Decimal("8")
+    min_target_distance_pct: Decimal = Decimal("0.02")
     min_atr_pct: Decimal = Decimal("0.001")
     max_atr_pct: Decimal = Decimal("0.04")
     min_body_fraction: Decimal = Decimal("0.5")
@@ -338,6 +339,8 @@ def validate(cfg: Config) -> None:
         raise ValueError("Invalid strategy filters")
     if min(s.volume_multiplier, s.stop_atr, s.reward_risk) <= 0 or s.buffer_atr < 0:
         raise ValueError("Invalid breakout parameters")
+    if not 0 <= s.min_target_distance_pct < 1:
+        raise ValueError("Invalid minimum target distance")
     if (
         min(
             f.candle_grace_ms,

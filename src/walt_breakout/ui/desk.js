@@ -173,6 +173,12 @@
      c.connected?'Walt подключён. Нажмите «Запустить автобота».':'При первом запуске откроется авторизация Walt; следующие запуски — одной кнопкой.'));
    set('remote-status',remote.message||'Пульт выключен');
    $('remote-enable').disabled=!!remote.running;$('remote-disable').disabled=!remote.enabled;
+    const tray=snapshot.tray_autostart||{};
+    if($('tray-autostart')){
+      $('tray-autostart').checked=!!tray.enabled;
+      $('tray-autostart').disabled=tray.supported!==true;
+      if(tray.supported!==true&&$('tray-autostart-note'))$('tray-autostart-note').textContent='Доступно только в Windows.';
+    }
    set('walt-status',c.connected?'Подключён':c.status==='connecting'?'Ожидаем авторизацию':c.status==='error'?'Ошибка подключения':'Не подключён');
    set('walt-scope',c.connected?(c.trading_scope?'Торговое разрешение':'Только чтение'):'');set('walt-message',c.message||'Walt не подключён');
    set('walt-enabled',live.automatic?'Автоторговля включена':live.enabled?'Ручные операции разрешены':'Операции выключены');set('walt-connection-line',c.connected?(c.trading_scope?'Walt · торговое разрешение':'Walt · только чтение'):'Walt не подключён');
@@ -208,6 +214,11 @@ $('max-open-positions').oninput=()=>{state.limitDirty=true;};
    $('save-position-limit').onclick=async()=>{const button=$('save-position-limit');button.disabled=true;try{const r=await state.api('save_trading_settings',$('max-open-positions').value);set('position-settings-status',r.message);if(r.ok&&state.snapshot){state.limitDirty=false;state.snapshot.trading_settings=r.trading_settings;render(state.snapshot);set('position-settings-status',r.message);}}catch(e){set('position-settings-status','Не удалось сохранить лимит позиций.');}finally{button.disabled=state.snapshot?.trading_settings?.editable!==true;}};
    $('remote-enable').onclick=async()=>{const id=document.getElementById('tg-chat-id').value;const r=await state.api('telegram_control',true,id);set('remote-status',r.message);};
    $('remote-disable').onclick=async()=>{const r=await state.api('telegram_control',false);set('remote-status',r.message);};
+   if($('tray-autostart'))$('tray-autostart').onchange=async()=>{
+     const r=await state.api('set_tray_autostart',$('tray-autostart').checked);
+     set('remote-status',r.message);
+     if(r.ok!==true)$('tray-autostart').checked=! $('tray-autostart').checked;
+   };
    $('walt-connect-read').onclick=()=>action($('walt-connect-read'),'connect_walt',false);
    $('walt-connect-trade').onclick=()=>action($('walt-connect-trade'),'connect_walt',true);
    $('walt-disconnect').onclick=()=>action($('walt-disconnect'),'disconnect_walt');

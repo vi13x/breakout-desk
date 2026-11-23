@@ -33,6 +33,7 @@ exchange_preview exchange_confirm exchange_cancel exchange_orders exchange_conne
 exchange_enable start_analysis telegram_control autobot_preview start_autobot stop_autobot
 pause_entries connect_walt disconnect_walt live_action profile_config get_history start_bot
 stop_bot run_demo save_settings telegram_check telegram_find_chat telegram_send_test
+tray_autostart_status set_tray_autostart
 tradingview wallet_settings save_wallet_settings validate_wallet_settings open_reference
 risk_profiles select_risk_profile save_risk_profile reset_risk_profile recover_risk_defaults
 executor_settings save_executor_settings prepare_executor_transfer complete_executor_transfer
@@ -47,7 +48,7 @@ league_state league_detail strategy_parameters research_analytics research_notes
 research_risk research_stress research_portfolio research_quality research_correlations
 exchange_orders profile_config get_history wallet_settings validate_wallet_settings
 risk_profiles executor_settings onboarding_state migration_status autobot_preview
-refresh_walt_account
+refresh_walt_account tray_autostart_status
 """.split()
 )
 LOCAL_ONLY = frozenset(
