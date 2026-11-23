@@ -1,0 +1,63 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+      # The integration test skips itself when the gateway is absent, so build
+      # it here to keep the Python-to-Go transport covered on every matrix leg.
+      - name: Build Go gateway for integration tests
+        working-directory: network
+        shell: bash
+        run: |
+          mkdir -p bin
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            go build -trimpath -buildvcs=false -o bin/breakout-gateway.exe ./cmd/breakout-gateway
+          else
+            go build -trimpath -buildvcs=false -o bin/breakout-gateway ./cmd/breakout-gateway
+          fi
+      - run: python -m pip install -e .[dev]
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python scripts/sync_resources.py --check
+      - run: python -m mypy
+      - run: python -m bandit -c pyproject.toml -r src -ll -q
+      # A repo-local basetemp avoids PermissionError while pytest cleans its
+      # default %TEMP%\pytest-of-<user> directory on Windows.
+      - run: pytest -q --basetemp=.pytest-tmp
+      - run: walt-breakout --config config/paper.toml validate
+
+  go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: network
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go test -race ./...
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/*.cjs

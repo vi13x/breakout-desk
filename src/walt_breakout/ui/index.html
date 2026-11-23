@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Breakout Desk</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="analysis.css">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="exchange.css">
+  <link rel="stylesheet" href="strategy_picker.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="decision_league.css">
+  <link rel="stylesheet" href="product_ui.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 14l4-4 4 3 5-7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 3v8m0 4v6M12 3v3m0 4v11M19 3v11m0 4v3M2 11h6m1-5h6m1 8h6"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 3-.6 2.4-2.1 1.2L5 6l-2 3.5 1.7 1.8v2.4L3 15.5 5 19l2.3-.6 2.1 1.2L10 22h4l.6-2.4 2.1-1.2 2.3.6 2-3.5-1.7-1.8v-2.4L21 9.5 19 6l-2.3.6-2.1-1.2L14 3z"/><circle cx="12" cy="12.5" r="3"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m21 4-3.5 16-5.6-4.3-2.8 2.7.6-4.8L18 6.5 6.5 12l-4.5-1.5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M9 9l-5-5m11 5 5-5M9 15l-5 5m11-5 5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 .3 7M20 3v5h-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4m-8 4v10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M8 16l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 10a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Навигация">
+      <a class="rail-logo" href="#" title="Breakout Desk" aria-label="Breakout Desk">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21V11m8 7V6m8 19V13"/><rect x="5" y="14" width="6" height="5" rx="1"/><rect x="13" y="9" width="6" height="6" rx="1"/><rect x="21" y="16" width="6" height="6" rx="1"/></svg>
+      </a>
+      <nav class="rail-nav">
+        <button id="nav-terminal" class="rail-button active" title="Торговля" aria-label="Торговля" aria-current="page"><svg><use href="#i-chart"/></svg><span>Торговля</span></button>
+        <button id="nav-heatmap" class="rail-button" title="Рынки и тепловая карта" aria-label="Рынки" aria-pressed="false"><svg><use href="#i-grid"/></svg><span>Рынки</span></button>
+        <button id="nav-bot" class="rail-button" title="Управление автоботом" aria-label="Автобот"><svg><use href="#i-pulse"/></svg><span>Автобот</span></button>
+        <button id="nav-account" class="rail-button" title="Торговый счёт Walt" aria-label="Счёт"><svg><use href="#i-shield"/></svg><span>Счёт</span></button>
+        <button id="nav-strategy" class="rail-button" title="Стратегии и риск" aria-label="Стратегии и риск"><svg><use href="#i-sliders"/></svg><span>Стратегии</span></button>
+        <button id="nav-journal" class="rail-button" title="Журнал событий" aria-label="Журнал событий"><svg><use href="#i-journal"/></svg><span>Журнал</span></button>
+        <button id="nav-workbench" class="rail-button" title="Аналитика и исследования" aria-label="Центр исследований"><svg><use href="#i-flask"/></svg><span>Центр</span></button>
+        <button id="nav-decisions" class="rail-button" title="Разбор решений и Paper-лига" aria-label="Решения и Paper-лига"><svg><use href="#i-clock"/></svg><span>Решения</span></button>
+      </nav>
+      <div class="rail-bottom">
+        <button id="nav-settings" class="rail-button" title="Настройки Telegram" aria-label="Настройки Telegram"><svg><use href="#i-telegram"/></svg><span>Telegram</span></button>
+        <span class="rail-paper" title="Виртуальная торговля">P</span>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="appbar">
+        <div class="appbar-brand">Breakout Desk <span>1.0 RC1</span></div>
+        <span class="appbar-divider"></span>
+        <div class="appbar-context">Торговый терминал <span class="mode-badge">PAPER</span></div>
+        <div class="appbar-actions">
+          <button id="policy-open" class="tool-button desk-header-button">Стратегии и риск</button>
+          <button id="controls-toggle" class="tool-button desk-header-button" aria-controls="bot-controls" aria-expanded="false">Управление</button>
+          <button id="quick-start" class="button button-primary desk-quick-start" title="В один клик проверить условия и запустить автоматическую торговлю Walt">Автостарт Walt</button>
+          <button id="quick-stop" class="button button-secondary desk-quick-stop" disabled>Стоп</button>
+          <div class="status-pill"><span id="connection-dot" class="status-dot"></span><span id="connection-status">Остановлен</span></div>
+          <span id="clock" class="clock">—:—:— МСК</span>
+          <button id="telegram-header" class="tool-button telegram-header" title="Подключение Telegram"><svg><use href="#i-telegram"/></svg><span>Telegram</span><span class="status-dot" id="telegram-dot"></span></button>
+          <button id="settings-open" class="tool-button icon-only" title="Настройки" aria-label="Настройки"><svg><use href="#i-settings"/></svg></button>
+        </div>
+      </header>
+
+      <section id="product-controls" class="product-controls" aria-label="Walt и профиль риска">
+        <div class="product-wallet"><strong id="product-wallet">Подключите Walt</strong><span id="product-balance">Баланс ещё не получен</span></div>
+        <div class="product-risk-options" role="group" aria-label="Профиль риска">
+          <button id="product-risk-low" class="product-risk-button" aria-pressed="false" disabled><strong>Низкий</strong><span id="product-risk-low-value">Параметры не получены</span></button>
+          <button id="product-risk-medium" class="product-risk-button" aria-pressed="false" disabled><strong>Средний</strong><span id="product-risk-medium-value">Параметры не получены</span></button>
+          <button id="product-risk-high" class="product-risk-button" aria-pressed="false" disabled><strong>Высокий</strong><span id="product-risk-high-value">Параметры не получены</span></button>
+        </div>
+        <div class="product-policy-info"><span id="product-strategy">Проверяем стратегию</span><span id="product-customized">Проверяем профиль</span><button id="product-profile-edit" disabled>Настроить профиль</button></div>
+        <label class="product-capital" for="product-capital">Выделить алгоритму, USDT<div><input id="product-capital" class="text-input" type="number" min="0.5" max="1000" step="0.1" value="" disabled><button id="product-capital-save" class="button button-secondary" disabled>Сохранить</button></div></label>
+        <button id="product-onboarding-open" class="button button-secondary product-account-open">Подключение и запуск</button>
+        <button id="product-operator-open" class="button button-secondary product-account-open">Устройства и исполнитель</button>
+      </section>
+      <div id="product-status" class="product-feedback" role="status">Подключение и сохранение профиля не запускают торговлю.</div>
+      <div class="workspace">
+        <aside class="watchlist">
+          <div class="panel-title"><h2>Обзор рынков</h2><span class="caption" id="market-count">—</span></div>
+          <div class="watchlist-tools">
+            <label class="market-search-wrap"><svg><use href="#i-search"/></svg><input id="market-search" class="market-search" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск актива" aria-label="Поиск актива"></label>
+            <div class="watchlist-filters">
+              <div class="watch-filter-wrap"><select id="market-category" class="watch-filter" aria-label="Категория рынка"><option value="all">Все рынки</option><option value="crypto">Крипто</option><option value="stocks">Акции</option><option value="commodities">Сырьё</option><option value="forex">Форекс</option><option value="indices">Индексы</option><option value="other">Другие</option></select><svg><use href="#i-chevron"/></svg></div>
+              <div class="watch-filter-wrap"><select id="market-sort" class="watch-filter" aria-label="Сортировка рынков"><option value="volume">По объёму</option><option value="name">По имени</option><option value="change">По изменению</option></select><svg><use href="#i-chevron"/></svg></div>
+            </div>
+          </div>
+          <div class="watchlist-head"><span>Инструмент</span><span>Цена / 24 ч</span></div>
+          <div class="wb-watch-tools"><button id="favorite-current" class="wb-link">В избранное</button><label><input id="watch-favorites-only" type="checkbox"> Избранные</label><select id="workspace-watchlist" aria-label="Сохранённый список рынков"><option value="">Все списки</option></select></div>
+          <div class="watchlist-items" id="watchlist-items" aria-label="Каталог рынков">
+            <div class="watchlist-placeholder" role="status"><span class="watchlist-loading-dot"></span><strong>Загружаем каталог</strong><span>Список контрактов появится после подключения.</span></div>
+          </div>
+          <div class="watch-bottom">
+            <div class="feed-info"><svg><use href="#i-pulse"/></svg><div><strong>Публичный рынок</strong><span>Котировки Hyperliquid</span></div></div>
+            <dl class="watch-details"><div><dt>Последнее обновление</dt><dd id="feed-last-update">—</dd></div><div><dt>Статус данных</dt><dd id="feed-status">Ожидание</dd></div></dl>
+            <div class="market-detail-title">Выбранный рынок</div>
+            <dl class="market-detail-stats"><div><dt>Объём 24 ч</dt><dd id="stat-volume">—</dd></div><div><dt>Funding</dt><dd id="stat-funding">—</dd></div><div><dt>Спред</dt><dd id="stat-spread">—</dd></div></dl>
+            <div class="info-note" id="catalog-coverage">Публичные котировки Hyperliquid. Торговый счёт подключается отдельно через Walt.</div>
+          </div>
+        </aside>
+
+        <section class="terminal" aria-label="График и сделки">
+          <div class="market-header">
+            <div class="market-identity"><span class="asset-mark market-asset btc" id="market-asset">₿</span><div><div class="market-title" id="market-symbol">BTC / USD</div><span class="market-name" id="market-name">Bitcoin · Perpetual</span></div></div>
+            <div class="market-price-block"><strong class="market-price" id="market-price">—</strong><span class="market-change" id="market-change">—</span></div>
+            <button id="exchange-catalog-toggle" class="tool-button exchange-catalog-toggle" aria-expanded="false">Каталог</button>
+            <div class="ohlc-strip">
+              <div class="ohlc-item"><span>O</span><strong id="ohlc-open">—</strong></div>
+              <div class="ohlc-item"><span>H</span><strong id="ohlc-high">—</strong></div>
+              <div class="ohlc-item"><span>L</span><strong id="ohlc-low">—</strong></div>
+              <div class="ohlc-item"><span>C</span><strong id="ohlc-close">—</strong></div>
+              <div class="ohlc-item volume-ohlc"><span>Объём</span><strong id="ohlc-volume">—</strong></div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-toolbar">
+              <div class="timeframes" aria-label="Интервал свечей">
+                <button class="timeframe active" data-timeframe="1m">1м</button><button class="timeframe" data-timeframe="5m">5м</button><button class="timeframe" data-timeframe="15m">15м</button><button class="timeframe" data-timeframe="1h">1ч</button><button class="timeframe" data-timeframe="4h">4ч</button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <div class="chart-actions"><button class="tool-button indicator-button active" id="toggle-ema" aria-pressed="true"><span class="indicator-dot ema-dot"></span>EMA</button><button class="tool-button indicator-button active" id="toggle-volume" aria-pressed="true">Объём</button></div>
+              <div class="chart-tools"><button class="tool-button" id="chart-focus" aria-pressed="false" title="Увеличить график">Во весь экран</button><button class="tool-button icon-only" id="open-heatmap" title="Тепловая карта рынков" aria-label="Тепловая карта рынков"><svg><use href="#i-grid"/></svg></button><button class="tool-button icon-only" id="refresh-chart" title="Обновить историю" aria-label="Обновить историю"><svg><use href="#i-refresh"/></svg></button><button class="tool-button icon-only" id="fit-chart" title="Показать все свечи" aria-label="Показать все свечи"><svg><use href="#i-fit"/></svg></button></div>
+            </div>
+            <div class="chart-stage">
+              <div id="chart" aria-label="Интерактивный свечной график"></div>
+              <div class="chart-overlay-legend"><span id="chart-legend-symbol">BTCUSD</span><span class="legend-separator">·</span><span id="chart-legend-timeframe">1м</span><span class="legend-tag">Hyperliquid</span></div>
+              <details id="manual-ideas-panel" class="manual-ideas-panel" open>
+                <summary><span>Рискованные идеи</span><span id="manual-ideas-count" class="manual-ideas-count">0</span></summary>
+                <p class="manual-ideas-label">Только вручную · алгоритм их не открывает</p>
+                <div id="manual-ideas-list" class="manual-ideas-list"><p class="manual-ideas-empty">Актуальных рискованных идей пока нет.</p></div>
+              </details>
+              <div id="chart-state" class="chart-state" role="status"><div class="loading-orbit"></div><strong id="chart-state-title" class="chart-state-title">Загружаем историю рынка</strong><span id="chart-state-detail" class="chart-state-detail">Свечи появятся после подключения к источнику данных.</span><button id="retry-chart" class="button button-secondary" hidden>Повторить загрузку</button></div>
+            </div>
+            <div class="chart-caption"><span>Колесо — масштаб · перетаскивание — история</span><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Charts by TradingView <span>↗</span></a></div>
+          </div>
+
+          <section id="heatmap-view" class="heatmap-view" hidden aria-label="Тепловая карта рынков">
+            <header class="heatmap-heading">
+              <div><span class="heatmap-eyebrow">ОБЗОР РЫНКА</span><h2>Тепловая карта <span>24 ч</span></h2><p id="heatmap-subtitle">Контракты Walt · публичные котировки Hyperliquid</p></div>
+              <button id="heatmap-close" class="heatmap-back" title="Вернуться к графику"><svg><use href="#i-chart"/></svg><span>График</span><svg class="heatmap-back-arrow"><use href="#i-arrow"/></svg></button>
+            </header>
+            <div class="heatmap-toolbar">
+              <label class="heatmap-control"><span>Категория</span><select id="heatmap-category" aria-label="Категория тепловой карты"><option value="all">Все рынки</option><option value="crypto">Крипто</option><option value="stocks">Акции</option><option value="commodities">Сырьё</option><option value="forex">Форекс</option><option value="indices">Индексы</option><option value="other">Другие</option></select></label>
+              <label class="heatmap-control"><span>Размер плиток</span><select id="heatmap-weight" aria-label="Размер плиток тепловой карты"><option value="volume">Объём за 24 ч</option><option value="equal">Равный размер</option></select></label>
+              <label class="heatmap-control heatmap-control-limit"><span>Показывать</span><select id="heatmap-limit" aria-label="Количество рынков на карте"><option value="30" selected>Топ 30</option><option value="60">Топ 60</option><option value="all">Все рынки</option></select></label>
+            </div>
+            <div class="heatmap-summary"><span id="heatmap-coverage" role="status">Ожидаем рыночные данные</span><span class="heatmap-color-key"><i></i>Цвет = изменение 24 ч</span></div>
+            <div class="heatmap-stage-wrap"><div id="heatmap-stage" class="heatmap-stage" aria-label="Рынки по изменению за 24 часа"><div class="heatmap-empty"><svg><use href="#i-grid"/></svg><strong>Загружаем карту рынка</strong><span>Плитки появятся после загрузки каталога.</span></div></div></div>
+            <section id="heatmap-unweighted" class="heatmap-unweighted" hidden aria-label="Рынки без подтверждённого объёма"><div class="heatmap-unweighted-heading"><strong id="heatmap-unweighted-title">Нет данных об объёме</strong><span>Площадь не рассчитывается</span></div><div id="heatmap-unweighted-items" class="heatmap-unweighted-items"></div></section>
+            <footer class="heatmap-footer"><div class="heatmap-scale" aria-label="Шкала изменения цены от минус 10 до плюс 10 процентов"><div class="heatmap-scale-colors"></div><div class="heatmap-scale-labels"><span>−10%</span><span>−5%</span><span>0%</span><span>+5%</span><span>+10%</span></div></div><span class="heatmap-neutral-key"><i></i>Нет свежих данных</span></footer>
+            <div class="heatmap-note" id="heatmap-size-note">Площадь — суточный номинальный объём Hyperliquid, не капитализация. Нажмите на рынок, чтобы открыть график.</div>
+            <div id="heatmap-tooltip" class="heatmap-tooltip" role="tooltip" hidden></div>
+          </section>
+
+          <section class="data-panel">
+            <div class="data-tabs" role="tablist" aria-label="Сделки и события">
+              <button class="data-tab active" data-tab="trade-positions" role="tab" aria-selected="true">Позиции <span class="tab-count" id="exchange-position-count">0</span></button>
+              <button class="data-tab" data-tab="orders" role="tab" aria-selected="false">Заявки</button>
+              <button class="data-tab" data-tab="walt" role="tab" aria-selected="false">Walt</button>
+              <button class="data-tab" data-tab="analysis" role="tab" aria-selected="false">Анализ <span class="tab-count">1с</span></button>
+              <button class="data-tab" data-tab="positions" role="tab" aria-selected="false">Paper <span class="tab-count" id="positions-tab-count">0</span></button>
+              <button class="data-tab" data-tab="history" role="tab" aria-selected="false">История</button>
+              <button class="data-tab" data-tab="signals" role="tab" aria-selected="false">Сигналы</button>
+              <button class="data-tab" data-tab="journal" role="tab" aria-selected="false">Журнал</button>
+              <button id="data-panel-toggle" class="tool-button data-panel-toggle" aria-expanded="false">Развернуть</button><span class="data-panel-tag">ВИРТУАЛЬНЫЙ СЧЁТ</span>
+            </div>
+            <div class="tab-panel exchange-positions-panel" id="trade-positions-panel" role="tabpanel"><div class="exchange-table-heading"><span id="exchange-position-source">Walt · отдельный счёт агента</span><span id="exchange-pnl-note">Оценка PnL по публичной цене, без издержек</span></div><div class="table-wrap"><table class="terminal-table exchange-position-table"><thead><tr><th>Инструмент</th><th>Сторона</th><th>Количество</th><th>Вход</th><th>PnL, оценка</th><th>SL / TP</th><th>Funding / ликв.</th><th>Действия</th></tr></thead><tbody id="exchange-positions"><tr><td colspan="8">Подключите торговый счёт или выберите Paper.</td></tr></tbody></table></div></div>
+            <div class="tab-panel" id="orders-panel" role="tabpanel" hidden><div class="exchange-table-heading"><span id="exchange-orders-title">Заявки выбранного рынка</span><button id="exchange-orders-refresh" class="analysis-text-button">Обновить заявки</button></div><div class="table-wrap"><table class="terminal-table"><thead><tr><th>Идентификатор</th><th>Инструмент</th><th>Сторона</th><th>Тип</th><th>Статус</th><th>Цена</th><th>Размер</th></tr></thead><tbody id="exchange-orders"><tr><td colspan="7">Нажмите «Обновить заявки» для чтения выбранного контракта Walt.</td></tr></tbody></table></div></div>
+            <div class="tab-panel" id="positions-panel" role="tabpanel" hidden>
+              <div class="table-wrap"><table class="terminal-table"><thead><tr><th>Инструмент</th><th>Сторона</th><th>Количество</th><th>Вход</th><th>SL</th><th>TP</th><th class="align-right">PnL</th></tr></thead><tbody id="positions-body"><tr class="empty-row"><td colspan="7"><div class="empty-state"><svg class="empty-icon"><use href="#i-empty"/></svg><strong>Открытых позиций пока нет</strong><span>Допустимые сигналы появятся после запуска стратегии.</span></div></td></tr></tbody></table></div>
+            </div>
+            <div class="tab-panel walt-panel" id="walt-panel" role="tabpanel" hidden><div class="walt-summary"><span id="walt-connection-line">Walt не подключён</span><span>Доступно <strong id="walt-available">—</strong></span><button id="walt-account-open" class="analysis-text-button">Подключение и заявки</button><button id="walt-refresh" class="analysis-text-button">Обновить</button></div><div class="table-wrap"><table class="terminal-table"><thead><tr><th>Актив</th><th>Сторона / плечо</th><th>Размер</th><th>Вход</th><th>Ликвидация</th><th>Маржа</th><th>SL / TP</th><th>Действие</th></tr></thead><tbody id="walt-positions"><tr><td colspan="8">Подключите Walt для просмотра реального счёта.</td></tr></tbody></table></div></div>
+            <div class="tab-panel analysis-panel" id="analysis-panel" role="tabpanel" hidden>
+              <div class="analysis-heading"><div><span class="analysis-pulse" id="analysis-pulse"></span><strong id="analysis-cycle">Сканер остановлен</strong><span id="analysis-update">—</span></div><div><label>Интервал <select id="analysis-timeframe" aria-label="Интервал анализа"><option value="1m">1м</option><option value="5m">5м</option></select></label><button id="analysis-detail-open" class="analysis-text-button">Разбор актива ↗</button><button id="library-open" class="analysis-text-button">Книги ↗</button></div></div>
+              <div class="analysis-selected"><strong id="analysis-selected-symbol">BTC</strong><span>Условия <b id="analysis-selected-score">—</b><small>/100</small></span><span>Тренд <b id="analysis-selected-trend">—</b></span><span>RSI <b id="analysis-selected-rsi">—</b></span><span>RVOL <b id="analysis-selected-volume">—</b></span><span>ATR <b id="analysis-selected-atr">—</b></span><span id="analysis-selected-state">Нажмите «Запустить»</span></div>
+              <div class="table-wrap"><table class="terminal-table analysis-table"><thead><tr><th>Рынок</th><th>Условия /100</th><th>Направление</th><th>До уровня</th><th>RSI</th><th>Объём ×</th><th>Состояние / фильтр</th></tr></thead><tbody id="analysis-body"><tr><td colspan="7"><div class="analysis-empty">Запустите Pro-профиль: анализ будет обновляться раз в секунду.</div></td></tr></tbody></table></div>
+            </div>
+            <div class="tab-panel" id="history-panel" role="tabpanel" hidden><div class="table-wrap"><table class="terminal-table"><thead><tr><th>Время</th><th>Инструмент</th><th>Сторона</th><th>Вход</th><th>Выход</th><th>Причина</th><th class="align-right">Результат</th></tr></thead><tbody id="history-body"><tr class="empty-row"><td colspan="7"><div class="empty-state"><svg class="empty-icon"><use href="#i-clock"/></svg><strong>История счёта пуста</strong><span>Закрытые виртуальные сделки будут сохранены здесь.</span></div></td></tr></tbody></table></div></div>
+            <div class="tab-panel" id="signals-panel" role="tabpanel" hidden><div class="table-wrap"><table class="terminal-table"><thead><tr><th>Время</th><th>Инструмент</th><th>Сторона</th><th>Интервал</th><th>Цена сигнала</th><th>Решение</th></tr></thead><tbody id="signals-body"><tr class="empty-row"><td colspan="6"><div class="empty-state"><svg class="empty-icon"><use href="#i-pulse"/></svg><strong>Ожидаем подтверждённый пробой</strong><span>Сигналы формируются на закрытых свечах 1м и 5м.</span></div></td></tr></tbody></table></div></div>
+            <div class="tab-panel" id="journal-panel" role="tabpanel" hidden><div class="event-log" id="event-log"><div class="empty-state"><svg class="empty-icon"><use href="#i-journal"/></svg><strong>События появятся после запуска</strong><span>Здесь отображаются соединение, стратегия и проверки риска.</span></div></div></div>
+          </section>
+        </section>
+
+        <aside class="exchange-sidebar" id="exchange-sidebar" aria-label="Заявка и торговый счёт">
+          <section class="exchange-ticket">
+            <div class="exchange-card-heading"><h2>Новая позиция</h2><span id="exchange-ticket-symbol">BTC</span></div>
+            <label class="exchange-field exchange-mode-field"><span>Счёт исполнения</span><select id="exchange-mode" class="text-input"><option value="walt">Walt · реальные средства</option><option value="paper">Paper · виртуальный счёт</option></select></label>
+            <div class="exchange-side-switch" role="group" aria-label="Направление позиции"><button id="exchange-long" class="exchange-side long active" type="button" aria-pressed="true">Купить / LONG</button><button id="exchange-short" class="exchange-side short" type="button" aria-pressed="false">Продать / SHORT</button></div>
+            <div class="exchange-order-type"><span>Рыночная заявка</span><span>Плечо 1×</span></div>
+            <form id="exchange-order-form" autocomplete="off">
+              <label class="exchange-field"><span>Сумма маржи, <b id="exchange-quote-currency">USDT</b></span><input id="exchange-amount" class="text-input" type="number" min="0" step="0.01" placeholder="Авто по лимиту риска"><small>Пустое поле — допустимый размер по риску.</small></label>
+              <label class="exchange-field"><span>Защитные уровни</span><select id="exchange-protection-mode" class="text-input"><option value="margin_roi_percent" selected>Процент от маржи</option><option value="price">Цена</option></select></label>
+              <div class="exchange-price-fields"><label class="exchange-field"><span id="exchange-stop-label">Стоп-лосс, % маржи</span><input id="exchange-stop" class="text-input" type="number" min="0" step="any" placeholder="Потеря маржи, %" required></label><label class="exchange-field"><span id="exchange-target-label">Тейк-профит, % маржи</span><input id="exchange-target" class="text-input" type="number" min="0" step="any" placeholder="Прибыль к марже, %" required></label></div>
+              <div class="exchange-preset-heading"><span>Заполнить SL / TP от цены</span><span id="exchange-public-reference">—</span></div><div class="exchange-presets" aria-label="Шаблон защитных уровней"><button type="button" data-exchange-preset="0.5:1.5">0,5% / 1,5%</button><button type="button" data-exchange-preset="1:2.5">1% / 2,5%</button><button type="button" data-exchange-preset="2:5">2% / 5%</button></div>
+              <div class="exchange-ticket-summary"><span>Риск ручного входа</span><strong id="exchange-risk-summary">—</strong></div>
+              <button id="exchange-preview" class="button exchange-submit" type="submit">Проверить LONG</button>
+              <p id="exchange-ticket-status" class="exchange-feedback" role="status">Укажите защитные уровни. Подготовка заявки ничего не открывает.</p>
+            </form>
+          </section>
+          <section class="exchange-account-card">
+            <div class="exchange-card-heading"><h2 id="exchange-account-label">Счёт агента Walt</h2><span id="exchange-account-state">Не подключён</span></div>
+            <div class="exchange-account-balance"><strong id="exchange-account-available">—</strong><span id="exchange-account-currency">USDT</span></div>
+            <p id="exchange-account-detail">Подключите отдельный торговый счёт. Пополнение выполняется внутри Walt.</p>
+            <div class="exchange-account-actions"><button id="exchange-connect" class="button button-secondary">Подключить Walt</button><button id="exchange-funding" class="button button-secondary">Пополнить</button></div>
+            <button id="exchange-enable" class="exchange-enable" disabled>Разрешить ручную торговлю</button>
+            <button id="exchange-account-details" class="exchange-text-button">Состояние счёта и подключение</button>
+          </section>
+          <section class="exchange-bot-card">
+            <div class="exchange-card-heading"><h2>Автобот</h2><span id="exchange-bot-state">Остановлен</span></div>
+            <p id="exchange-bot-strategy">Выбранная стратегия и риск сохраняются отдельно.</p>
+            <div class="exchange-bot-actions"><button id="exchange-analysis-start" class="button button-secondary">Только анализ</button><button id="exchange-bot-start" class="button button-primary">Запустить</button><button id="exchange-bot-pause" class="button button-secondary">Пауза входов</button><button id="exchange-bot-stop" class="button button-secondary">Стоп</button></div>
+            <button id="exchange-bot-settings" class="exchange-text-button">Стратегия, риски и управление</button>
+          </section>
+        </aside>
+
+        <aside class="bot-sidebar" id="bot-controls" hidden aria-label="Управление ботом">
+          <button id="controls-close" class="tool-button drawer-close" aria-label="Закрыть управление">Закрыть управление <svg><use href="#i-close"/></svg></button><section class="control-card">
+            <div class="control-shortcuts"><button id="wallet-open" class="analysis-text-button"><svg><use href="#i-link"/></svg>Walt · подключение</button><button id="analysis-nav-open" class="analysis-text-button"><svg><use href="#i-pulse"/></svg>Анализ 1с</button></div>
+            <div class="card-heading"><h2>Управление ботом</h2><span class="mode-badge">PAPER</span></div>
+            <div class="bot-state"><span class="bot-state-icon" id="bot-state-icon"><svg><use href="#i-pulse"/></svg></span><div class="bot-state-copy"><strong id="bot-status">Готов к работе</strong><span id="bot-status-detail">Выберите профиль и запустите бота</span></div></div>
+            <label class="field-label" for="execution-mode">Режим</label><div class="select-wrap"><select id="execution-mode" class="profile-select"><option value="walt">Walt · реальные сделки</option><option value="paper">Paper · виртуальные сделки</option></select><svg><use href="#i-chevron"/></svg></div>
+            <p id="autobot-policy" class="autobot-policy">Анализ каждую секунду · пробои 1м/5м · риск 0,5% · плечо 1×</p><div class="position-settings"><label class="field-label" for="max-open-positions">Одновременно позиций</label><div class="position-settings-row"><input id="max-open-positions" class="text-input" type="number" min="1" max="10" step="1" value="1" aria-describedby="position-settings-status"><button id="save-position-limit" class="button button-secondary">Сохранить</button></div><p id="position-settings-status" class="desk-hint" role="status">От 1 до 10. Общий риск и минимумы могут ограничить входы.</p></div><div id="autobot-reason" class="autobot-reason">После разового подключения — один запуск. Размер и SL/TP рассчитываются автоматически.</div>
+            <div id="position-processing-status" class="position-processing-status" role="status">Проверка позиций: ожидаем подключение Walt</div>
+            <section class="strategy-picker" aria-label="Выбор торговой стратегии">
+              <div class="strategy-picker-heading"><h3>Торговая стратегия</h3><span id="strategy-picker-count">—</span></div>
+              <p id="strategy-picker-active" class="strategy-picker-active">Текущая стратегия загружается</p>
+              <label class="field-label" for="strategy-picker-select">Правила входа и выхода</label>
+              <select id="strategy-picker-select" class="profile-select" disabled aria-describedby="strategy-picker-status"><option value="">Загружаем каталог</option></select>
+              <p id="strategy-picker-description" class="strategy-picker-description">Каталог стратегий появится после подключения к приложению.</p>
+              <div id="strategy-picker-rules" class="strategy-picker-rules"></div><p id="strategy-picker-timeframe" class="strategy-picker-timeframe"></p>
+              <div class="strategy-picker-actions"><button id="strategy-picker-save" class="button button-primary" disabled>Сохранить стратегию</button><button id="strategy-picker-stop" class="button button-secondary" hidden>Остановить для настройки</button><button id="strategy-picker-reload" class="tool-button">Обновить каталог</button></div>
+              <details id="strategy-parameters-details" class="strategy-parameters">
+                <summary>Точная настройка стратегии</summary>
+                <p id="strategy-parameters-mode" class="strategy-parameters-mode">Параметры выбранной стратегии</p>
+                <p id="strategy-parameters-revision" class="strategy-parameters-revision">Значения ещё не загружены</p>
+                <div class="strategy-parameters-grid">
+                  <label><span>Окно диапазона, свечей</span><input id="strategy-param-lookback" class="text-input" type="number" min="5" max="100" step="1" disabled></label>
+                  <label><span>Период ATR</span><input id="strategy-param-atr" class="text-input" type="number" min="2" max="100" step="1" disabled></label>
+                  <label><span>Быстрая EMA</span><input id="strategy-param-ema-fast" class="text-input" type="number" min="2" max="50" step="1" disabled></label>
+                  <label><span>Медленная EMA</span><input id="strategy-param-ema-slow" class="text-input" type="number" min="3" max="100" step="1" disabled></label>
+                  <label><span>Множитель объёма</span><input id="strategy-param-volume" class="text-input" type="number" min="0.5" max="5" step="0.1" disabled></label>
+                  <label><span>Буфер уровня, ATR</span><input id="strategy-param-buffer" class="text-input" type="number" min="0" max="1" step="0.01" disabled></label>
+                  <label><span>Стоп, ATR</span><input id="strategy-param-stop" class="text-input" type="number" min="0.5" max="5" step="0.1" disabled></label>
+                  <label><span>Целевое прибыль / риск</span><input id="strategy-param-reward" class="text-input" type="number" min="1" max="8" step="0.1" disabled></label>
+                  <label><span>Минимальный ATR, % цены</span><input id="strategy-param-min-atr" class="text-input" type="number" min="0.01" max="10" step="0.01" disabled></label>
+                  <label><span>Максимальный ATR, % цены</span><input id="strategy-param-max-atr" class="text-input" type="number" min="0.1" max="50" step="0.1" disabled></label>
+                  <label><span>Минимальная доля тела, %</span><input id="strategy-param-body" class="text-input" type="number" min="0" max="100" step="0.1" disabled></label>
+                </div>
+                <p class="strategy-parameters-note">Периоды и пороги работают по закрытым свечам. Изменения сохраняются отдельно для выбранной стратегии и применяются при следующем запуске. Общие лимиты риска остаются прежними.</p>
+                <div class="strategy-parameters-actions"><button id="strategy-parameters-reload" class="button button-secondary" type="button">Обновить</button><button id="strategy-parameters-reset" class="button button-secondary" type="button" disabled>Стандартные</button><button id="strategy-parameters-save" class="button button-primary" type="button" disabled>Сохранить параметры</button></div>
+                <p id="strategy-parameters-status" class="strategy-picker-status" role="status">Загрузите параметры выбранной стратегии.</p>
+              </details>
+              <p id="strategy-picker-status" class="strategy-picker-status" role="status">Сохранение и запуск выполняются отдельно.</p><p class="strategy-picker-note">У всех стратегий действуют общие ограничения риска. Название и сложность правил не подтверждают доходность.</p>
+            </section>
+            <p id="walt-source-profile" class="walt-source-profile" hidden><strong>Источник анализа Walt: Pro.</strong> Он подключает доступные рынки. Торговые правила выбираются выше в поле «Торговая стратегия».</p>
+            <details id="paper-profile-settings" class="desk-advanced"><summary>Источники данных Paper</summary><label class="field-label" for="profile-select">Профиль данных и виртуального счёта</label>
+            <div class="select-wrap"><select id="profile-select" class="profile-select"><option value="pro">Pro · все рынки · анализ 1с</option><option value="guarded">Наблюдение</option><option value="isolated">Paper · 4 основных актива</option><option value="catalog">Paper · все доступные рынки</option></select><svg><use href="#i-chevron"/></svg></div>
+            <p class="field-help" id="profile-description">Анализ рынка с заблокированными входами. Реальные заявки отключены.</p>
+            </details>
+            <div class="control-buttons"><button class="button button-primary" id="start-bot"><svg><use href="#i-play"/></svg>Запустить</button><button class="button button-secondary" id="stop-bot" disabled><svg><use href="#i-stop"/></svg>Стоп</button></div>
+            <button id="pause-entries" class="button button-quiet">Пауза новых входов</button>
+            <button class="button button-quiet button-block" id="run-demo"><svg><use href="#i-flask"/></svg>Тест без сети</button>
+          </section>
+
+          <section class="account-card">
+            <div class="card-heading"><h2>Виртуальный счёт</h2><svg class="subtle-icon"><use href="#i-shield"/></svg></div>
+            <div class="account-total"><strong id="account-equity">—</strong><span class="account-unit">USDT SIM</span></div>
+            <div class="account-subgrid"><div class="account-stat"><span>Результат</span><strong id="account-pnl">—</strong></div><div class="account-stat"><span>Свободно</span><strong id="account-free">—</strong></div></div>
+            <div class="account-positions"><span>Открытые позиции</span><strong id="positions-count">—</strong></div>
+          </section>
+
+          <section class="risk-card">
+            <div class="card-heading"><h2>Ограничения риска</h2><span class="risk-lock"><svg><use href="#i-shield"/></svg></span></div>
+            <div class="risk-list"><div class="risk-row"><span>На сделку</span><strong id="risk-trade" class="risk-value">—</strong></div><div class="risk-row"><span>Дневной убыток</span><strong id="risk-day" class="risk-value">—</strong></div><div class="risk-row"><span>Плечо</span><strong id="risk-leverage" class="risk-value">—</strong></div><div class="risk-row"><span>Максимум позиций</span><strong id="risk-positions" class="risk-value">—</strong></div></div>
+            <div class="mini-status" id="risk-status"><span class="status-dot"></span>Лимиты проверяются перед входом</div>
+          </section>
+          <div class="sidebar-note"><svg><use href="#i-info"/></svg><p>Paper-режим использует виртуальные средства. Результаты не подтверждают доходность реальной торговли.</p></div>
+        </aside>
+      </div>
+      <footer class="app-footer"><span><i class="status-dot" id="footer-dot"></i><span id="footer-status">Готов к подключению</span></span><span>Котировки Hyperliquid <b>•</b> Charts by TradingView</span><span>BREAKOUT DESK <span id="app-version">1.0 RC1</span></span></footer>
+    </main>
+  </div>
+
+  <section id="settings-modal" class="modal-backdrop" hidden aria-label="Настройки Telegram" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal">
+      <header class="modal-header"><div><span class="eyebrow">Подключение и управление</span><h2 id="settings-title">Telegram-бот</h2><p>Торговый пульт, анализ рынка, позиции и уведомления.</p></div><button id="settings-close" class="tool-button icon-only" aria-label="Закрыть настройки"><svg><use href="#i-close"/></svg></button></header>
+      <div class="modal-body">
+        <section class="telegram-remote-box"><strong>Управление из Telegram</strong><p id="remote-status">Пульт выключен</p><p class="desk-hint">Команды доступны только владельцу личного чата. Отправьте /menu своему боту.</p><div class="desk-button-row"><button id="remote-enable" class="button button-primary">Включить пульт</button><button id="remote-disable" class="button button-secondary">Выключить</button></div></section>
+        <div class="form-field"><label for="tg-token">Токен бота</label><input id="tg-token" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="Токен из @BotFather"><p>Значение скрыто и не попадает в журнал.</p></div>
+        <div class="form-field"><label for="tg-chat-id">Chat ID получателя</label><div class="form-row"><input id="tg-chat-id" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Например, числовой ID чата"><button id="tg-find-chat" class="button button-secondary">Найти Chat ID</button></div><p>Отправьте /start своему боту в Telegram, затем нажмите «Найти Chat ID».</p></div>
+        <label class="checkbox-row"><input id="tg-enabled" class="checkbox-input" type="checkbox"><span><strong>Включить уведомления</strong><small>Применяется при следующем запуске бота</small></span></label>
+        <label class="checkbox-row"><input id="tg-remember" class="checkbox-input" type="checkbox"><span><strong>Запомнить токен на этом компьютере</strong><small id="token-storage-note">Защищённое хранение Windows. На Linux токен доступен только в текущем сеансе.</small></span></label>
+        <div class="connection-result" id="tg-status" role="status"><svg><use href="#i-link"/></svg><span>Подключение ещё не проверено</span></div>
+        <div class="settings-test-actions"><button id="tg-check" class="button button-secondary"><svg><use href="#i-link"/></svg>Проверить подключение</button><button id="tg-send-test" class="button button-quiet"><svg><use href="#i-telegram"/></svg>Тестовое сообщение</button></div>
+        <div class="help-box"><svg><use href="#i-info"/></svg><p>Пульт доступен только вашему личному чату. Режим Walt использует реальные средства, Paper — виртуальные. Компьютер или служба бота должны оставаться включёнными.</p></div>
+      </div>
+      <footer class="modal-footer"><span>Ключи биржи не требуются</span><button id="settings-save" class="button button-primary">Сохранить настройки<svg><use href="#i-arrow"/></svg></button></footer>
+    </div>
+  </section>
+
+  <section id="strategy-modal" class="modal-backdrop" hidden aria-label="Стратегия пробоев" role="dialog" aria-modal="true" aria-labelledby="strategy-title">
+    <div class="modal strategy-modal"><header class="modal-header"><div><span class="eyebrow">АЛГОРИТМ</span><h2 id="strategy-title">Подтверждённый пробой</h2><p>Стратегия по правилам на закрытых свечах 1м и 5м.</p></div><button id="strategy-close" class="tool-button icon-only" aria-label="Закрыть стратегию"><svg><use href="#i-close"/></svg></button></header><div class="modal-body"><div class="strategy-intro"><span class="strategy-step">01</span><div><h3>Выход за диапазон</h3><p>Пробой уровня сопровождается повышенным объёмом и подтверждается второй закрытой свечой.</p></div></div><div class="strategy-intro"><span class="strategy-step">02</span><div><h3>Проверка направления</h3><p>EMA и актуальный 5-минутный тренд фильтруют вход. Незавершённая свеча не создаёт сигнал.</p></div></div><div class="strategy-intro"><span class="strategy-step">03</span><div><h3>Риск перед исполнением</h3><p>Размер, издержки и защитные уровни проверяются до открытия виртуальной позиции.</p></div></div><div class="strategy-grid"><div class="strategy-item"><span>Диапазон</span><strong id="strategy-lookback">—</strong></div><div class="strategy-item"><span>ATR</span><strong id="strategy-atr">—</strong></div><div class="strategy-item"><span>Объём пробоя</span><strong id="strategy-volume">—</strong></div><div class="strategy-item"><span>Stop-loss</span><strong id="strategy-stop">—</strong></div><div class="strategy-item"><span>Take-profit</span><strong id="strategy-target">—</strong></div><div class="strategy-item"><span>Исполнение</span><strong>PAPER</strong></div></div></div></div>
+  </section>
+  <section id="analysis-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="analysis-detail-title">
+    <div class="modal analysis-modal"><header class="modal-header"><div><span class="eyebrow">ПРОВЕРКА УСЛОВИЙ · 1 СЕКУНДА</span><h2 id="analysis-detail-title">Разбор инструмента</h2><p>Закрытые свечи 1м/5м, свежесть данных и фильтры входа.</p></div><button id="analysis-detail-close" class="tool-button icon-only" aria-label="Закрыть разбор"><svg><use href="#i-close"/></svg></button></header><div class="modal-body"><div id="analysis-metrics" class="analysis-metrics"></div><p id="analysis-rules" class="analysis-disclaimer"></p><div class="analysis-reason-box"><strong>Почему сделка ещё не открыта</strong><ul id="analysis-blockers"><li>Сканер не запущен.</li></ul></div><p class="analysis-disclaimer">Оценка 0–100 описывает выполнение правил. Это не вероятность прибыли. Вход требует выполнения выбранной стратегии и отдельной проверки риска.</p></div></div>
+  </section>
+  <section id="wallet-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="wallet-title">
+    <div class="modal walt-modal"><header class="modal-header"><div><span class="eyebrow">Подключение</span><h2 id="wallet-title">Walt</h2><p>Официальный MCP · отдельный счёт агента</p></div><button id="wallet-close" class="tool-button icon-only" aria-label="Закрыть Walt"><svg><use href="#i-close"/></svg></button></header><div class="modal-body">
+      <section class="walt-connect"><div class="walt-connect-status"><strong id="walt-status">Не подключён</strong><span id="walt-scope">—</span></div><p id="walt-message">Авторизация откроется в браузере. Приложение не получает пароль Telegram.</p><div class="desk-button-row"><button id="walt-connect-read" class="button button-secondary">Подключить для чтения</button><button id="walt-connect-trade" class="button button-primary">Торговое разрешение</button><button id="walt-disconnect" class="button button-quiet">Отключить</button></div><code class="walt-endpoint">https://walletbot.me/bot-relay/public-api/mcp</code></section>
+      <div class="walt-simple"><p>Для обычной работы закройте это окно и нажмите <strong>«Запустить автобота»</strong>. Он сам выберет допустимый сигнал, размер и защитные уровни.</p><p class="desk-hint">Выделенный капитал и лимиты задаются в разделе «Стратегии и риск». При небольшом балансе минимум контракта может быть выше разрешённого размера.</p></div>
+      <details class="desk-advanced"><summary>Ручные операции и диагностика</summary>
+      <section class="walt-live-gate"><div class="walt-gate-heading"><strong>Ручные операции</strong><span id="walt-enabled">Выключены</span></div><p>Каждая ручная операция требует отдельного подтверждения.</p><div class="desk-button-row"><button id="walt-setup" class="button button-secondary">Проверить готовность счёта</button><button id="walt-disable" class="button button-secondary">Запретить операции</button></div><label class="field-label" for="walt-ack">Разрешение ручных предпросмотров</label><div class="desk-button-row"><input id="walt-ack" class="text-input" autocomplete="off" placeholder="ВКЛЮЧИТЬ WALT"><button id="walt-enable" class="button button-secondary">Разрешить</button></div></section>
+      <section class="walt-order-form"><strong>Предпросмотр заявки</strong><div class="desk-form-row"><label>Актив<input id="walt-symbol" class="text-input" value="BTC" autocomplete="off"></label><label>Сторона<select id="walt-side" class="text-input"><option value="long">LONG</option><option value="short">SHORT</option></select></label></div><div class="desk-form-row"><label>Stop-loss<input id="walt-stop" class="text-input" type="number" step="any" min="0"></label><label>Take-profit<input id="walt-target" class="text-input" type="number" step="any" min="0"></label></div><p class="desk-hint">Размер рассчитывается по риску. Минимум Walt не округляется вверх. При счёте 5 заявка часто не проходит ограничения.</p><div class="desk-button-row"><button id="walt-preview-open" class="button button-secondary">Рассчитать открытие</button><button id="walt-preview-protect" class="button button-quiet">Изменить SL/TP позиции</button></div></section>
+      <section id="walt-pending" class="walt-pending"></section></details><div id="walt-operation-status" class="wallet-result" role="status">Реальные заявки не отправлялись.</div>
+      <div class="wallet-legacy">
+      <div class="wallet-lock"><svg><use href="#i-shield"/></svg><div><strong>Реальные заявки отключены</strong><p>API торговли не подтверждён. Эти поля не подключают торговлю и не отправляют ключи на сервер.</p></div></div>
+      <div class="form-field"><label for="wallet-provider">Сервис</label><select id="wallet-provider" class="text-input"><option value="walt">Walt — perpetuals</option><option value="telegram_wallet">Telegram Wallet — будущий адаптер</option></select><p>Токен Telegram-бота для уведомлений настраивается отдельно.</p></div>
+      <div class="form-field"><label for="wallet-base-url">Базовый URL из официальной документации</label><input id="wallet-base-url" class="text-input" type="url" autocomplete="off" placeholder="https://… — пока можно оставить пустым"></div>
+      <div class="form-field"><label for="wallet-docs-url">Ссылка на документацию API</label><input id="wallet-docs-url" class="text-input" type="url" autocomplete="off" placeholder="https://…"></div>
+      <div class="wallet-secret-grid"><div class="form-field"><label for="wallet-key">API key</label><input id="wallet-key" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="Не требуется для paper"></div><div class="form-field"><label for="wallet-secret">API secret (если предусмотрен)</label><input id="wallet-secret" class="text-input" type="password" autocomplete="off" spellcheck="false" placeholder="Не требуется для paper"></div></div>
+      <label class="checkbox-row"><input id="wallet-remember" class="checkbox-input" type="checkbox"><span><strong>Запомнить ключи на этом компьютере</strong><small id="wallet-storage-note">Windows DPAPI; на Linux только текущий сеанс.</small></span></label>
+      <div class="wallet-result" id="wallet-status" role="status">Проверяются только поля. Сетевые запросы и реальные сделки отсутствуют.</div>
+      <p class="analysis-disclaimer">Не вводите seed-фразу, приватный ключ кошелька или пароль Telegram. Для будущего подключения нужны официальные торговые методы, проверка доступа и отдельное согласие на live-режим.</p>
+      </div>
+    </div><footer class="modal-footer wallet-legacy"><button id="wallet-validate" class="button button-secondary">Проверить формат</button><button id="wallet-save" class="button button-primary">Сохранить настройки</button></footer></div>
+  </section>
+  <section id="library-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="library-title"><div class="modal library-modal"><header class="modal-header"><div><span class="eyebrow">ОФИЦИАЛЬНЫЕ ИСТОЧНИКИ</span><h2 id="library-title">Библиотека алгоритма</h2><p>Материалы для изучения структуры рынка и проверки торговых систем.</p></div><button id="library-close" class="tool-button icon-only" aria-label="Закрыть библиотеку"><svg><use href="#i-close"/></svg></button></header><div class="modal-body"><article class="library-book"><span>01 · ОСНОВЫ</span><h3>Technical Analysis of the Financial Markets</h3><p>John J. Murphy · графики, тренд, уровни и индикаторы.</p><button data-book="murphy" class="button button-secondary">Открыть страницу издателя ↗</button></article><article class="library-book"><span>02 · СТРУКТУРА РЫНКА</span><h3>The Art and Science of Technical Analysis</h3><p>Adam Grimes · структура цены и построение торговых правил.</p><button data-book="grimes" class="button button-secondary">Открыть страницу издателя ↗</button></article><article class="library-book"><span>03 · АЛГОТРЕЙДИНГ</span><h3>Algorithmic Trading</h3><p>Ernest P. Chan · тестирование, автоматизация и управление риском.</p><button data-book="chan" class="button button-secondary">Открыть оглавление Wiley ↗</button></article><p class="analysis-disclaimer">В приложение включены ссылки и собственные правила анализа. Полные тексты книг не копируются; перечисленные источники не подтверждают доходность бота.</p></div></div></section>
+
+  <section id="policy-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="policy-title">
+    <div class="modal policy-modal"><header class="modal-header"><div><span class="eyebrow">Настройки алгоритма</span><h2 id="policy-title">Стратегия и риск</h2><p>Применяются после остановки. Сохранение настроек не запускает торговлю.</p></div><button id="policy-close" class="tool-button icon-only" aria-label="Закрыть настройки риска"><svg><use href="#i-close"/></svg></button></header>
+      <div class="modal-body">
+        <div class="policy-strategy-row"><label class="policy-field" for="policy-strategy"><span>Стратегия автоматических входов</span><select id="policy-strategy" class="text-input"><option value="breakout">Подтверждённый пробой</option><option value="trend_pullback">Откат по тренду</option><option value="range_reversal">Возврат от границы диапазона</option><option value="adaptive">Адаптивный выбор по режиму рынка</option></select></label><p id="policy-strategy-description" class="policy-description"></p></div>
+        <div class="policy-section-heading"><h3>Бюджет счёта</h3><span>Плечо 1×</span></div>
+        <div class="policy-grid">
+          <label class="policy-field"><span>Капитал алгоритма, USDT</span><input id="risk-capital-limit" class="text-input" type="number" min="0.5" max="1000" step="0.1" value="5"></label>
+          <label class="policy-field"><span>Свободный резерв, USDT</span><input id="risk-reserve-quote" class="text-input" type="number" min="0" max="1000" step="0.1" value="0.5"></label>
+          <label class="policy-field"><span>Максимум одновременно</span><input id="policy-max-positions" class="text-input" type="number" min="1" max="10" step="1" value="1"></label>
+          <label class="policy-field"><span>Общий номинал позиций, %</span><input id="risk-max-notional-pct" class="text-input" type="number" min="1" max="95" step="1" value="40"></label>
+          <label class="policy-field"><span>Общий риск портфеля, %</span><input id="risk-total-risk-pct" class="text-input" type="number" min="0.1" max="5" step="0.1" value="1"></label>
+          <label class="policy-field"><span>Минимум прибыли / риска</span><input id="risk-min-net-reward-risk" class="text-input" type="number" min="1" max="5" step="0.1" value="1.2"></label>
+        </div>
+        <div class="policy-section-heading"><h3>Риск и остановка</h3><span>С учётом издержек</span></div>
+        <div class="policy-grid">
+          <label class="policy-field"><span>Автоматический вход, %</span><input id="risk-per-trade-pct" class="text-input" type="number" min="0.05" max="2" step="0.05" value="0.5"></label>
+          <label class="policy-field"><span>Ручная рискованная идея, %</span><input id="risk-manual-per-trade-pct" class="text-input" type="number" min="0.05" max="3" step="0.05" value="0.5"></label>
+          <label class="policy-field"><span>Дневной убыток, %</span><input id="risk-daily-loss-pct" class="text-input" type="number" min="0.1" max="10" step="0.1" value="2"></label>
+          <label class="policy-field"><span>Просадка от пика, %</span><input id="risk-max-drawdown-pct" class="text-input" type="number" min="0.5" max="25" step="0.5" value="5"></label>
+          <label class="policy-field"><span>Серия убытков / несверенных закрытий</span><input id="risk-max-consecutive-losses" class="text-input" type="number" min="1" max="10" step="1" value="2"></label>
+          <label class="policy-field"><span>Новых входов в сутки UTC</span><input id="risk-max-entries-per-day" class="text-input" type="number" min="1" max="100" step="1" value="3"></label>
+          <label class="policy-field"><span>Пауза между входами, мин</span><input id="risk-cooldown-minutes" class="text-input" type="number" min="0" max="1440" step="1" value="30"></label>
+          <label class="policy-field"><span>Удержание позиции, мин</span><input id="risk-max-hold-minutes" class="text-input" type="number" min="1" max="1440" step="1" value="60"></label>
+        </div>
+        <p class="policy-note">Рискованные идеи остаются ручными при любой выбранной стратегии. Количество позиций — верхний предел: минимумы Walt, общий бюджет и свежесть данных могут запретить вход.</p>
+        <div id="policy-status" class="connection-result" role="status">Настройки ещё не изменялись.</div>
+      </div><footer class="modal-footer"><button id="policy-cancel" class="button button-secondary">Закрыть</button><button id="policy-save" class="button button-primary">Сохранить стратегию и риск</button></footer>
+    </div>
+  </section>
+  <section id="manual-review-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="manual-review-title">
+    <div class="modal manual-review-modal"><header class="modal-header"><div><span class="eyebrow">Только ваше решение</span><h2 id="manual-review-title">Ручная рискованная идея</h2><p id="manual-review-mode">Предпросмотр не отправляет заявку.</p></div><button id="manual-review-close" class="tool-button icon-only" aria-label="Закрыть ручную идею"><svg><use href="#i-close"/></svg></button></header>
+      <div class="modal-body"><div id="manual-review-content" class="manual-review-content"></div><div id="manual-review-status" class="connection-result" role="status">Проверяем идею и ограничения счёта…</div><label class="checkbox-row manual-review-ack"><input id="manual-review-ack" type="checkbox"><span id="manual-review-ack-text">Я сам выбираю открыть эту позицию.</span></label><p class="desk-hint">Идея может не иметь полного подтверждения автоматической стратегии. Оценка условий не является вероятностью прибыли.</p></div>
+      <footer class="modal-footer"><button id="manual-review-cancel" class="button button-secondary">Отменить</button><button id="manual-review-confirm" class="button button-primary" disabled>Открыть вручную</button></footer>
+    </div>
+  </section>
+  <section id="exchange-review-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="exchange-review-title"><div class="modal exchange-review-modal"><header class="modal-header"><div><span class="eyebrow" id="exchange-review-mode">Предпросмотр операции</span><h2 id="exchange-review-title">Проверка заявки</h2><p>Проверьте счёт, размер и защитные уровни перед отправкой.</p></div><button id="exchange-review-close" class="tool-button icon-only" aria-label="Закрыть предпросмотр"><svg><use href="#i-close"/></svg></button></header><div class="modal-body"><div id="exchange-review-content"></div><p id="exchange-review-status" class="exchange-feedback" role="status">Заявка ещё не отправлена.</p><label class="checkbox-row exchange-review-ack"><input id="exchange-review-ack" type="checkbox"><span id="exchange-review-ack-label">Подтверждаю параметры этой операции.</span></label></div><footer class="modal-footer"><span id="exchange-review-expiry">—</span><button id="exchange-review-cancel" class="button button-secondary">Отменить</button><button id="exchange-review-confirm" class="button button-primary" disabled>Подтвердить</button></footer></div></section>
+  <section id="exchange-protection-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="exchange-protection-title"><div class="modal exchange-protection-modal"><header class="modal-header"><div><span class="eyebrow">Управление позицией</span><h2 id="exchange-protection-title">Изменить SL / TP</h2><p id="exchange-protection-symbol">—</p></div><button id="exchange-protection-close" class="tool-button icon-only" aria-label="Закрыть изменение защиты"><svg><use href="#i-close"/></svg></button></header><form id="exchange-protection-form"><div class="modal-body"><label class="exchange-field"><span>Уровни защиты</span><select id="exchange-protection-mode-select" class="text-input"><option value="margin_roi_percent" selected>Процент от маржи</option><option value="price">Цена</option></select></label><div class="exchange-price-fields"><label class="exchange-field"><span id="exchange-protection-stop-label">Стоп-лосс, % маржи</span><input id="exchange-protection-stop" class="text-input" type="number" min="0" step="any"></label><label class="exchange-field"><span id="exchange-protection-target-label">Тейк-профит, % маржи</span><input id="exchange-protection-target" class="text-input" type="number" min="0" step="any"></label></div><p id="exchange-protection-status" class="exchange-feedback" role="status">Пустое поле сохраняет текущий уровень. Изменение сначала проходит предпросмотр.</p></div><footer class="modal-footer"><button id="exchange-protection-cancel" type="button" class="button button-secondary">Отменить</button><button id="exchange-protection-preview" type="submit" class="button button-primary">Проверить изменение</button></footer></form></div></section>
+  <section id="exchange-account-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="exchange-account-title"><div class="modal exchange-account-modal"><header class="modal-header"><div><span class="eyebrow">Торговый счёт</span><h2 id="exchange-account-title">Подключение Walt</h2><p>Ручная торговля и автобот используют отдельный счёт агента.</p></div><button id="exchange-account-close" class="tool-button icon-only" aria-label="Закрыть счёт"><svg><use href="#i-close"/></svg></button></header><div class="modal-body"><ol class="exchange-account-steps"><li><strong>Подключите Walt</strong><span>Разрешите приложению доступ через окно авторизации Walt. Основной кошелёк не импортируется.</span></li><li><strong>Пополните счёт агента</strong><span>Откройте Walt, выберите аккаунт Breakout Desk и нажмите «Пополнить». Перевод выполняется в Walt.</span></li><li><strong>Выберите способ торговли</strong><span>Ручная заявка требует вашего подтверждения. Автобот после отдельного запуска сам открывает допустимые позиции и управляет ими по выбранной стратегии.</span></li></ol><dl class="exchange-account-facts"><div><dt>Соединение</dt><dd id="exchange-account-connection">Не подключён</dd></div><div><dt>Разрешение операций</dt><dd id="exchange-account-permission">Выключено</dd></div><div><dt>Доступно на счёте агента</dt><dd id="exchange-account-modal-balance">—</dd></div><div><dt>Свежесть данных</dt><dd id="exchange-account-freshness">Нет данных</dd></div></dl><p id="exchange-account-message" class="exchange-feedback" role="status">Авторизация и пополнение не запускают автобота.</p><div class="exchange-account-modal-actions"><button id="exchange-account-connect" class="button button-primary">Подключить Walt</button><button id="exchange-account-funding" class="button button-secondary">Открыть Walt для пополнения</button><button id="exchange-account-refresh" class="button button-secondary">Обновить счёт</button><button id="exchange-account-advanced" class="exchange-text-button">Подробные настройки подключения</button></div></div></div></section>
+  <section id="workbench-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="workbench-title">
+    <div class="wb-sheet">
+      <header class="wb-header"><div><span class="eyebrow">ЛИЧНЫЙ ЦЕНТР</span><h2 id="workbench-title">Аналитика и исследования</h2><p>История, проверка гипотез и личные настройки. Исследования не отправляют торговые заявки.</p></div><button id="workbench-close" class="tool-button icon-only" aria-label="Закрыть центр"><svg><use href="#i-close"/></svg></button></header>
+      <nav class="wb-tabs" role="tablist"><button data-wb-tab="analytics" class="active">Сделки</button><button data-wb-tab="lab">Лаборатория</button><button data-wb-tab="risk">Риск</button><button data-wb-tab="alerts">Оповещения <span id="wb-alert-badge">0</span></button><button data-wb-tab="workspace">Рабочие места</button><button data-wb-tab="quality">Данные</button></nav>
+      <div class="wb-content">
+        <p id="wb-service-errors" class="wb-warning" role="status"></p>
+        <section data-wb-panel="analytics">
+          <div class="wb-section-title"><div><h3>Журнал и результат</h3><p>Выберите виртуальный счёт и период закрытия сделок.</p></div><div class="wb-actions"><button id="wb-refresh" data-wb-busy="analytics" class="button button-primary">Обновить</button><button id="wb-export" data-wb-busy="export" class="button button-secondary">Экспорт CSV</button></div></div>
+          <div class="wb-filter-row"><label>Счёт<select id="wb-profile"><option value="pro">Paper Pro</option><option value="isolated">Paper 4 рынка</option><option value="catalog">Paper каталог</option><option value="guarded">Наблюдение</option></select></label><label>Инструмент<input id="wb-symbol" placeholder="Все или BTC" maxlength="64"></label><label>Сторона<select id="wb-side"><option value="">Обе</option><option value="long">LONG</option><option value="short">SHORT</option></select></label><label>Закрыто с<input id="wb-from" type="date"></label><label>По дату<input id="wb-to" type="date"></label></div>
+          <p id="wb-analytics-scope" class="wb-note"></p><div id="wb-analytics-stats" class="wb-stats"></div><div id="wb-analytics-curve" class="wb-chart"></div>
+          <div class="wb-grid-two"><section><h4>По инструментам</h4><div class="wb-table-scroll"><table><thead><tr><th>Инструмент</th><th>Сделки</th><th>Результат</th><th>Победы</th><th>PF</th></tr></thead><tbody id="wb-breakdown-symbol"></tbody></table></div></section><section><h4>По стратегиям</h4><div class="wb-table-scroll"><table><thead><tr><th>Стратегия</th><th>Сделки</th><th>Результат</th><th>Победы</th><th>PF</th></tr></thead><tbody id="wb-breakdown-strategy"></tbody></table></div></section></div>
+          <h4>Закрытые сделки и разбор</h4><div class="wb-table-scroll wb-table-large"><table><thead><tr><th>Закрытие, МСК</th><th>Рынок</th><th>Сторона</th><th>Стратегия</th><th>Вход</th><th>Выход</th><th>Чистый PnL</th><th>Метки</th><th>Разбор</th></tr></thead><tbody id="wb-trades"></tbody></table></div>
+          <section id="wb-review-editor" class="wb-card" hidden><div class="wb-section-title"><h4 id="wb-review-title">Разбор сделки</h4><button id="wb-note-close" class="wb-link">Закрыть разбор</button></div><label>Заметка<textarea id="wb-note" maxlength="4000" rows="4" placeholder="Причина входа, выполнение плана, наблюдения"></textarea></label><div class="wb-filter-row"><label>Метки через запятую<input id="wb-tags" maxlength="400" placeholder="по плану, ранний вход"></label><label>Статус<select id="wb-note-state"><option value="new">Не разобрано</option><option value="reviewed">Разобрано</option><option value="watch">Вернуться позже</option><option value="archived">Архив</option></select></label><label class="wb-check"><input id="wb-note-pin" type="checkbox"> Закрепить</label><label class="wb-check"><input id="wb-note-favorite" type="checkbox"> Избранное</label><button id="wb-note-save" data-wb-busy="notes" class="button button-primary">Сохранить разбор</button></div><p id="wb-note-status" class="wb-note"></p></section>
+          <div class="wb-grid-two"><section><h4>Дни закрытия, UTC</h4><div class="wb-table-scroll"><table><thead><tr><th>Дата</th><th>Сделки</th><th>PnL</th><th>Доходность</th><th>Издержки</th></tr></thead><tbody id="wb-daily"></tbody></table></div></section><section><h4>Часы закрытия, UTC</h4><div class="wb-table-scroll"><table><thead><tr><th>Час</th><th>Сделки</th><th>PnL</th><th>Победы</th></tr></thead><tbody id="wb-hours"></tbody></table></div></section></div><p id="wb-execution-summary" class="wb-note"></p>
+        </section>
+        <section data-wb-panel="lab" hidden>
+          <div class="wb-section-title"><div><h3>Лаборатория стратегий</h3><p>Сигнал закрытой свечи исполняется на следующем открытии. Комиссии, спред и проскальзывание моделируются.</p></div></div>
+          <div class="wb-filter-row"><label>Рынок<select id="wb-lab-symbol"><option>BTC</option><option>ETH</option><option>SOL</option><option>HYPE</option></select></label><label>Источник<select id="wb-lab-source"><option value="demo">Синтетический пример</option><option value="public">Закрытые публичные 1m</option><option value="csv">Мой CSV</option></select></label><label>Свечей<input id="wb-lab-bars" type="number" value="1000" min="100" max="20000" step="100"></label><label>Виртуальный баланс<input id="wb-lab-balance" type="number" value="5" min=".5" step=".5"></label><label>Обучение, %<input id="wb-lab-train" type="number" value="70" min="40" max="80"></label></div>
+          <div class="wb-filter-row"><label>Стратегия<select id="wb-lab-mode"><option value="compare">Сравнить стратегии</option><option value="breakout">Подтверждённый пробой</option></select></label><label>Комиссия на сторону, %<input id="wb-lab-fee" type="number" value=".09" min="0" max="5" step=".01"></label><label>Проскальзывание, bps<input id="wb-lab-slip" type="number" value="10" min="0" max="1000" step="1"></label><label>Funding в час, %<input id="wb-lab-funding" type="number" value=".01" min="0" max="1" step=".001"></label></div>
+          <div id="wb-lab-comparison" class="wb-card"><label>Сравнить от 1 до 4 стратегий за один прогон<select id="wb-lab-compare" multiple size="5"></select></label><p class="wb-note">Несколько пунктов выбираются с Ctrl. Каждая стратегия использует одну и ту же историю и издержки.</p></div>
+          <div id="wb-csv-section" class="wb-card" hidden><label>CSV файл<input id="wb-csv-file" type="file" accept=".csv,text/csv"></label><label>Или текст CSV<textarea id="wb-lab-csv" rows="5" placeholder="symbol,start_ms,open,high,low,close,volume"></textarea></label><p class="wb-note">До 3 МБ / 20000 непрерывных минут. Отсутствующие свечи не дорисовываются.</p></div>
+          <div class="wb-filter-row"><label class="wb-check"><input id="wb-lab-optimize" type="checkbox"> Ограниченный подбор параметров на обучении</label><label>Walk-forward<select id="wb-lab-folds"><option value="0">Выключен</option><option value="2">2 окна</option><option value="3">3 окна</option></select></label><label class="wb-check"><input id="wb-lab-stress" type="checkbox"> Bootstrap по сделкам проверки</label></div>
+          <p class="wb-warning">Публичная загрузка — до 1000 свечей. Это короткий период и не доказательство доходности. Параметры исследования не применяются к реальному счёту.</p>
+          <div class="wb-actions"><button id="wb-lab-start" data-wb-busy="lab" class="button button-primary">Запустить исследование</button><button id="wb-lab-cancel" class="button button-secondary" disabled>Отменить</button><button id="wb-lab-export" data-wb-busy="export" class="button button-secondary" disabled>Сохранить результат JSON</button><progress id="wb-lab-progress" max="100" value="0"></progress><span id="wb-lab-progress-text">Нет исследования</span></div><p id="wb-lab-warning" class="wb-note"></p>
+          <div class="wb-table-scroll"><table><thead><tr><th>Стратегия</th><th>Период</th><th>Сделки</th><th>Чистый PnL</th><th>Победы</th><th>Просадка</th><th>PF</th><th>Издержки</th></tr></thead><tbody id="wb-lab-results"></tbody></table></div>
+          <label>Показать отдельный прогон<select id="wb-lab-run"></select></label><div id="wb-lab-curve" class="wb-chart"></div><p id="wb-lab-parameters" class="wb-note"></p>
+          <div class="wb-grid-two"><section><h4>Отклонённые входы</h4><div class="wb-table-scroll"><table><thead><tr><th>Причина</th><th>Количество</th></tr></thead><tbody id="wb-lab-skips"></tbody></table></div></section><section><h4>Walk-forward</h4><div class="wb-table-scroll"><table><thead><tr><th>Окно</th><th>Обучение до</th><th>Проверка до</th><th>Сделки</th><th>PnL</th></tr></thead><tbody id="wb-lab-windows"></tbody></table></div></section></div><h4>Сделки отложенного периода</h4><div class="wb-table-scroll"><table><thead><tr><th>Закрытие</th><th>Сторона</th><th>Вход</th><th>Выход</th><th>PnL</th><th>Причина</th></tr></thead><tbody id="wb-lab-trades"></tbody></table></div>
+        </section>
+        <section data-wb-panel="risk" hidden>
+          <div class="wb-section-title"><div><h3>Сценарии риска</h3><p>Отдельный калькулятор модели 1×. Он ничего не сохраняет в настройках торговли.</p></div></div>
+          <div class="wb-filter-row"><label>Капитал<input id="wb-risk-capital" type="number" value="5" min=".5" step=".5"></label><label>Риск на вход, %<input id="wb-risk-trade" type="number" value=".5" min=".01" step=".05"></label><label>Общий риск, %<input id="wb-risk-total" type="number" value="1" min=".01" step=".1"></label><label>Позиций<input id="wb-risk-slots" type="number" value="1" min="1" max="10"></label><label>Резерв<input id="wb-risk-reserve" type="number" value=".5" min="0" step=".1"></label></div>
+          <div class="wb-filter-row"><label>Стоп от входа, %<input id="wb-risk-stop" type="number" value="1" min=".01" step=".1"></label><label>Прибыль / риск до издержек<input id="wb-risk-rr" type="number" value="2.5" min=".1" step=".1"></label><label>Комиссия на сторону, %<input id="wb-risk-fee" type="number" value=".09" min="0" step=".01"></label><label>Проскальзывание, bps<input id="wb-risk-slip" type="number" value="10" min="0"></label><label>Минимальная маржа<input id="wb-risk-min" type="number" value="1" min="0" step=".1"></label><button id="wb-risk-calculate" data-wb-busy="risk" class="button button-primary">Рассчитать</button></div>
+          <div id="wb-risk-stats" class="wb-stats"></div><p id="wb-risk-blockers" class="wb-warning"></p>
+          <div class="wb-section-title"><div><h3>Текущий портфель</h3><p>Направление, концентрация и линейные движения цены без моделирования исполнения SL.</p></div><div class="wb-actions"><select id="wb-portfolio-mode"><option value="paper">Paper</option><option value="walt">Walt</option></select><button id="wb-portfolio-refresh" data-wb-busy="portfolio" class="button button-secondary">Проверить</button></div></div><div id="wb-portfolio-stats" class="wb-stats"></div><div class="wb-table-scroll"><table><thead><tr><th>Движение цен</th><th>Линейный результат</th><th>Балансовая оценка после</th></tr></thead><tbody id="wb-portfolio-shocks"></tbody></table></div><p id="wb-portfolio-warning" class="wb-note"></p>
+          <div class="wb-section-title"><div><h3>Перестановка прошлых результатов</h3><p>Bootstrap закрытых Paper-сделок из фильтра вкладки «Сделки». Это сценарии, а не прогноз.</p></div><div class="wb-actions"><select id="wb-stress-runs"><option value="100">100 прогонов</option><option value="300" selected>300 прогонов</option><option value="1000">1000 прогонов</option></select><button id="wb-stress-start" data-wb-busy="stress" class="button button-secondary">Провести стресс-тест</button></div></div><div id="wb-stress-stats" class="wb-stats"></div><p id="wb-stress-warning" class="wb-note"></p>
+        </section>
+        <section data-wb-panel="alerts" hidden>
+          <div class="wb-section-title"><div><h3>Ценовые оповещения</h3><p>Проверяются по свежим публичным данным, пока приложение работает. Сделки не открывают.</p></div><button id="wb-alert-refresh" data-wb-busy="alerts" class="button button-secondary">Обновить</button></div>
+          <div class="wb-filter-row"><label>Рынок<select id="wb-alert-symbol"><option>BTC</option></select></label><label>Условие<select id="wb-alert-kind"><option value="above">Цена выше</option><option value="below">Цена ниже</option><option value="cross_up">Пересечение вверх</option><option value="cross_down">Пересечение вниз</option><option value="change_24h">Изменение за 24 ч, %</option></select></label><label>Порог<input id="wb-alert-threshold" type="number" step="any"></label><label>Пауза повтора, мин<input id="wb-alert-cooldown" type="number" value="5" min="0" max="1440"></label></div><div class="wb-filter-row"><label class="wb-check"><input id="wb-alert-repeat" type="checkbox"> Повтор после нового пересечения</label><label class="wb-check"><input id="wb-alert-telegram" type="checkbox"> Также отправить в мой Telegram-пульт</label><button id="wb-alert-create" data-wb-busy="alerts" class="button button-primary">Создать оповещение</button></div><p class="wb-note">Для Telegram должен быть включён личный пульт. Доставка по умолчанию выключена; отключённый пульт не получает накопленные сообщения.</p>
+          <div class="wb-table-scroll"><table><thead><tr><th>Рынок</th><th>Условие</th><th>Порог</th><th>Статус</th><th>Последнее срабатывание</th><th>Действие</th></tr></thead><tbody id="wb-alerts"></tbody></table></div><h4>История срабатываний</h4><div class="wb-table-scroll"><table><thead><tr><th>Время</th><th>Рынок</th><th>Событие</th><th>Доставка</th></tr></thead><tbody id="wb-alert-history"></tbody></table></div>
+        </section>
+        <section data-wb-panel="workspace" hidden>
+          <div class="wb-section-title"><div><h3>Рабочие места и списки</h3><p>Сохраняются график, фильтры и избранное. Риск, ключи и разрешения торговли в рабочее место не входят.</p></div></div>
+          <div class="wb-filter-row"><label>Рабочее место<select id="wb-workspace-select"></select></label><label>Название<input id="wb-workspace-name" maxlength="60"></label><button id="wb-workspace-save" data-wb-busy="workspace" class="button button-primary">Сохранить текущий вид</button><button id="wb-workspace-delete" data-wb-busy="workspace" class="button button-secondary">Удалить место</button></div><p id="wb-workspace-revision" class="wb-note"></p>
+          <div class="wb-filter-row"><label>Новое место, копия текущего<input id="wb-workspace-new" maxlength="60" placeholder="Название"></label><button id="wb-workspace-create" data-wb-busy="workspace" class="button button-secondary">Создать копию</button><button id="wb-workspace-export" data-wb-busy="workspace" class="button button-secondary">Экспорт настроек JSON</button></div><label>Импорт настроек вида<textarea id="wb-workspace-json" rows="3" placeholder="Вставьте JSON из экспорта рабочего места"></textarea></label><button id="wb-workspace-import" data-wb-busy="workspace" class="button button-secondary">Импортировать</button>
+          <h4>Избранные рынки</h4><div id="wb-favorites" class="wb-chips"></div><h4>Именованные списки</h4><div class="wb-filter-row"><label>Название списка<input id="wb-watchlist-name" maxlength="60"></label><label class="wb-grow">Рынки через запятую<input id="wb-watchlist-symbols" placeholder="BTC, ETH, SOL"></label><button id="wb-watchlist-add" data-wb-busy="workspace" class="button button-secondary">Добавить список</button></div><div class="wb-table-scroll"><table><thead><tr><th>Список</th><th>Рынки</th><th>Действие</th></tr></thead><tbody id="wb-watchlists"></tbody></table></div>
+        </section>
+        <section data-wb-panel="quality" hidden>
+          <div class="wb-section-title"><div><h3>Качество источников</h3><p>Возраст каждой цены, точные соответствия источнику и отсутствие данных показываются отдельно.</p></div><button id="wb-quality-refresh" data-wb-busy="quality" class="button button-secondary">Проверить данные</button></div><div id="wb-quality-stats" class="wb-stats"></div><div class="wb-table-scroll wb-table-large"><table><thead><tr><th>Рынок</th><th>Состояние</th><th>Возраст</th><th>Источник</th><th>Причина</th></tr></thead><tbody id="wb-quality-rows"></tbody></table></div><h4>Наблюдаемые ставки funding</h4><div class="wb-table-scroll"><table><thead><tr><th>Рынок</th><th>В час</th><th>Направление платежа</th></tr></thead><tbody id="wb-funding"></tbody></table></div>
+          <h3>Связь доходностей рынков</h3><p class="wb-note">Корреляция считается по совпадающим закрытым минутам. Постоянная цена и короткая история не дают определённого коэффициента.</p><div class="wb-filter-row"><label class="wb-grow">От 2 до 4 рынков<input id="wb-correlation-symbols" value="BTC, ETH, SOL"></label><label>Свечей<input id="wb-correlation-bars" type="number" value="300" min="50" max="1000"></label><button id="wb-correlation-start" data-wb-busy="correlations" class="button button-primary">Рассчитать</button></div><div class="wb-table-scroll"><table><thead><tr><th>Рынок A</th><th>Рынок B</th><th>Корреляция</th><th>Наблюдений</th></tr></thead><tbody id="wb-correlations"></tbody></table></div><p id="wb-correlation-warning" class="wb-note"></p>
+        </section>
+      </div>
+      <footer class="wb-footer"><p id="wb-status" role="status">Выберите раздел</p><div><span id="wb-export-path"></span><button id="wb-open-export" class="wb-link" hidden>Открыть экспорт</button></div></footer>
+    </div>
+  </section>
+  <section id="decision-league-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="dl-title">
+    <div class="dl-sheet">
+      <header class="dl-header"><div><span class="dl-eyebrow">КОНТРОЛЬ РЕШЕНИЙ</span><h2 id="dl-title">Решения и Paper-лига</h2><p>Разбор фактических событий и независимое сравнение виртуальных стратегий.</p></div><button id="dl-close" class="tool-button icon-only" aria-label="Закрыть разбор"><svg><use href="#i-close"/></svg></button></header>
+      <nav class="dl-tabs" role="tablist" aria-label="Решения и сравнение"><button id="dl-tab-decisions" data-dl-tab="decisions" class="active" role="tab" aria-selected="true">Карточки решений</button><button id="dl-tab-league" data-dl-tab="league" role="tab" aria-selected="false">Paper-лига <span id="dl-league-badge">Остановлена</span></button></nav>
+      <div class="dl-content">
+        <section data-dl-panel="decisions">
+          <div class="dl-toolbar">
+            <label>Источник<select id="dl-source"><option value="">Все источники</option><option value="paper">Paper</option><option value="walt">Walt</option></select></label>
+            <label>Paper-счёт<select id="dl-profile"><option value="">Все профили</option><option value="pro">Pro</option><option value="catalog">Все рынки</option><option value="isolated">Основные активы</option><option value="guarded">Наблюдение</option></select></label>
+            <label>Инструмент<input id="dl-symbol" maxlength="32" placeholder="Например BTC" autocomplete="off"></label>
+            <label>Состояние<select id="dl-status-filter"><option value="">Все состояния</option><option value="signal">Сигнал</option><option value="skipped">Вход отклонён</option><option value="open">Paper открыта</option><option value="closed">Paper закрыта</option><option value="submitted">Отправлена</option><option value="confirmed">Операция подтверждена</option><option value="uncertain">Требует сверки</option><option value="unknown">Неизвестно</option></select></label>
+            <label>Стратегия<select id="dl-strategy"><option value="">Все стратегии</option></select></label>
+            <button id="dl-refresh" data-dl-busy="list" class="button button-secondary">Обновить список</button>
+          </div>
+          <p class="dl-note">В карточке сохраняется разбор на момент решения. Старые записи могут не содержать параметров или котировки. Подтверждение операции Walt само по себе не устанавливает её доходность.</p>
+          <div class="dl-decision-grid">
+            <section class="dl-list-section"><div class="dl-section-heading"><h3>Решения</h3><span id="dl-count">Список ещё не загружен</span></div><div class="dl-table-scroll dl-decision-list"><table><thead><tr><th>Время</th><th>Инструмент</th><th>Состояние</th><th>Источник</th></tr></thead><tbody id="dl-decisions"><tr><td colspan="4" class="dl-empty">Нажмите «Обновить список».</td></tr></tbody></table></div><div class="dl-pagination"><button id="dl-prev" class="dl-link" disabled>Предыдущие</button><span id="dl-page">—</span><button id="dl-next" class="dl-link" disabled>Следующие</button></div></section>
+            <article class="dl-card" id="dl-card"><div id="dl-card-empty" class="dl-empty">Выберите решение из списка, чтобы увидеть его условия и историю.</div>
+              <div id="dl-card-content" hidden>
+                <div class="dl-section-heading"><div><span id="dl-card-source" class="dl-eyebrow"></span><h3 id="dl-card-title">Карточка решения</h3><p id="dl-card-meta" class="dl-note"></p></div><span id="dl-card-state" class="dl-state"></span></div>
+                <div class="dl-actions"><button id="dl-show-market" class="button button-secondary">Открыть инструмент</button><button id="dl-load-chart" data-dl-busy="chart" class="button button-secondary">Загрузить свечи</button><button id="dl-card-refresh" data-dl-busy="detail" class="dl-link">Обновить карточку</button></div>
+                <p id="dl-card-issues" class="dl-warning"></p>
+                <div id="dl-decision-chart" class="dl-chart"><p class="dl-empty">Свечи загружаются отдельной кнопкой. Исторические уровни берутся из карточки.</p></div><p id="dl-chart-note" class="dl-note"></p>
+                <div id="dl-card-stats" class="dl-stats"></div>
+                <h4>Ход решения и исполнения</h4><ol id="dl-timeline" class="dl-timeline"></ol>
+                <h4>Условия на момент решения</h4><div class="dl-table-scroll"><table><thead><tr><th>Условие</th><th>Значение</th><th>Порог</th><th>Проверка</th><th>Пояснение</th></tr></thead><tbody id="dl-conditions"></tbody></table></div>
+                <div class="dl-pair"><section><h4>Размер и риск</h4><dl id="dl-risk" class="dl-facts"></dl></section><section><h4>Уровни и издержки</h4><dl id="dl-levels" class="dl-facts"></dl></section></div>
+                <details class="dl-context"><summary>Снимок параметров и источника</summary><p id="dl-capture-time" class="dl-note"></p><dl id="dl-context-values" class="dl-facts"></dl></details>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section data-dl-panel="league" hidden>
+          <div class="dl-section-heading"><div><h3>Параллельные виртуальные счета</h3><p class="dl-note">Один текущий рынок, отдельный баланс для каждой стратегии. Лига работает независимо от основного автобота.</p></div><span id="dl-league-state" class="dl-state">Остановлена</span></div>
+          <details id="dl-league-config" class="dl-league-config" open><summary>Настроить новый запуск</summary>
+            <div class="dl-league-form"><label>Стратегии, от 1 до 6<select id="dl-league-modes" multiple size="6" aria-describedby="dl-league-selection-note"></select></label><label>Рынки, от 1 до 4<select id="dl-league-symbols" multiple size="6"></select></label><div><label>Начальный баланс каждого счёта<input id="dl-league-balance" type="number" min=".5" max="1000" step=".5" value="5"></label><label>Рабочие свечи<select id="dl-league-interval"><option value="1m">1 минута</option><option value="5m">5 минут</option></select></label><p id="dl-league-selection-note" class="dl-note">Для нескольких значений используйте Ctrl + щелчок. Общие лимиты и издержки фиксируются при старте.</p></div></div>
+          </details>
+          <div class="dl-actions dl-league-controls"><button id="dl-league-start" data-dl-busy="league-mutate" class="button button-primary">Начать новую Paper-лигу</button><button id="dl-league-stop" data-dl-busy="league-mutate" class="button button-secondary" disabled>Остановить лигу</button><button id="dl-league-refresh" data-dl-busy="league-read" class="dl-link">Обновить состояние</button><button id="dl-league-details" data-dl-busy="league-detail" class="dl-link" disabled>Загрузить подробности</button></div>
+          <p id="dl-league-message" class="dl-note">Лига запускается только этой кнопкой. Повторное открытие приложения её не возобновляет.</p><p id="dl-league-issues" class="dl-warning"></p>
+          <p id="dl-league-model" class="dl-note"></p>
+          <div id="dl-league-stats" class="dl-stats"></div>
+          <div class="dl-table-scroll"><table><thead><tr><th>Стратегия</th><th>Капитал с открытыми</th><th>PnL закрытых</th><th>Доходность капитала</th><th>Просадка</th><th>Закрыто сделок</th><th>Открыто</th><th>Комиссии, модель</th><th>Funding, модель</th><th>Пропуски</th><th>Состояние</th></tr></thead><tbody id="dl-league-rows"><tr><td colspan="11" class="dl-empty">Результаты появятся после запуска виртуальных счетов.</td></tr></tbody></table></div>
+          <p class="dl-note">PnL закрытых включает учтённые издержки закрытых сделок. Доходность капитала также учитывает оценку открытых позиций по средней публичной цене; будущие издержки их выхода ещё не списаны.</p>
+          <div class="dl-league-detail-heading"><h4>Подробный результат</h4><label>Стратегия<select id="dl-league-selected"><option value="">Загрузите подробности</option></select></label></div>
+          <div class="dl-actions"><label>Сохранённый запуск<select id="dl-league-history"><option value="">Загрузите подробности</option></select></label><button id="dl-league-open-history" data-dl-busy="league-detail" class="dl-link" disabled>Открыть архивный запуск</button></div>
+          <p id="dl-league-detail-note" class="dl-note"></p><div id="dl-league-curve" class="dl-chart"><p class="dl-empty">Выберите «Загрузить подробности», чтобы посмотреть кривую капитала.</p></div>
+          <div class="dl-pair"><section><h4>Открытые виртуальные позиции</h4><div class="dl-table-scroll"><table><thead><tr><th>Рынок</th><th>Сторона</th><th>Вход</th><th>Размер</th><th>SL</th><th>TP</th></tr></thead><tbody id="dl-league-positions"></tbody></table></div></section><section><h4>Причины пропуска входов</h4><div class="dl-table-scroll"><table><thead><tr><th>Причина</th><th>Количество</th></tr></thead><tbody id="dl-league-skips"></tbody></table></div></section></div>
+          <h4>Закрытые виртуальные сделки</h4><div class="dl-table-scroll"><table><thead><tr><th>Закрытие</th><th>Рынок</th><th>Сторона</th><th>Вход</th><th>Выход</th><th>Чистый результат</th><th>Причина</th></tr></thead><tbody id="dl-league-trades"></tbody></table></div>
+          <p class="dl-note">Результат зависит от периода наблюдения и модели исполнения. Остановка наблюдения не означает, что оставшиеся позиции были закрыты по рыночной цене.</p>
+        </section>
+      </div>
+      <footer class="dl-footer"><p id="dl-feedback" role="status">Выберите раздел</p><span>Источники событий и неизвестные значения показываются явно.</span></footer>
+    </div>
+  </section>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <section id="product-profile-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="product-editor-title">
+    <div class="modal product-modal"><header class="modal-header"><div><span class="eyebrow">Профили риска</span><h2 id="product-editor-title">Настройки профиля</h2><p id="product-editor-budget">Выделенный капитал сохраняется при переключении профиля.</p></div><button id="product-profile-close" class="tool-button" aria-label="Закрыть редактор">Закрыть</button></header><div class="modal-body">
+      <div class="product-profile-grid">
+        <label>На автоматическую сделку, %<input id="product-field-per_trade_pct" class="text-input" type="number" min="0.05" max="2" step="0.05"></label>
+        <label>На ручную сделку, %<input id="product-field-manual_per_trade_pct" class="text-input" type="number" min="0.05" max="3" step="0.05"></label>
+        <label>Общий риск позиций, %<input id="product-field-total_risk_pct" class="text-input" type="number" min="0.1" max="5" step="0.1"></label>
+        <label>Дневной лимит потерь, %<input id="product-field-daily_loss_pct" class="text-input" type="number" min="0.1" max="10" step="0.1"></label>
+        <label>Максимальная просадка, %<input id="product-field-max_drawdown_pct" class="text-input" type="number" min="0.5" max="25" step="0.5"></label>
+        <label>Общий номинал позиций, %<input id="product-field-max_notional_pct" class="text-input" type="number" min="1" max="95" step="1"></label>
+        <label>Открытых позиций одновременно<input id="product-field-max_positions" class="text-input" type="number" min="1" max="10" step="1"></label>
+        <label>Свободный резерв, USDT<input id="product-field-reserve_quote" class="text-input" type="number" min="0" max="1000" step="0.1"></label>
+        <label>Новых входов в сутки<input id="product-field-max_entries_per_day" class="text-input" type="number" min="1" max="100" step="1"></label>
+        <label>Пауза после сделки, мин<input id="product-field-cooldown_seconds" class="text-input" type="number" min="0" max="1440" step="1"></label>
+        <label>Лимит удержания, мин<input id="product-field-max_hold_minutes" class="text-input" type="number" min="1" max="1440" step="1"></label>
+      </div><p id="product-editor-status" class="product-note" role="status">Сохранение не запускает торговлю.</p>
+      <div id="product-reset-check" class="product-reset-check" hidden><p>Сбросить только этот профиль к стандартным лимитам? Выделенный капитал сохраняется. Открытые позиции не изменяются.</p><div class="product-reset-actions"><button id="product-reset-cancel" class="button button-secondary">Отменить</button><button id="product-reset-confirm" class="button button-primary">Сбросить этот профиль</button></div></div>
+    </div><footer class="modal-footer"><p>Высокий риск увеличивает бюджеты потерь. Фильтры стратегии и ограничения частоты сохраняются.</p><button id="product-profile-reset" class="button button-secondary">Сбросить профиль</button><button id="product-profile-save" class="button button-primary">Сохранить профиль</button></footer></div>
+  </section>
+  <section id="product-onboarding-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="product-onboarding-title">
+    <div class="modal product-modal"><header class="modal-header"><div><span class="eyebrow">Счёт и исполнитель</span><h2 id="product-onboarding-title">Подключение Walt</h2><p>Авторизация, пополнение счёта и разрешение автобота — отдельные действия.</p></div><button id="product-onboarding-close" class="tool-button" aria-label="Закрыть подключение">Закрыть</button></header><div class="modal-body">
+      <dl class="product-onboarding-facts"><div><dt>Подключение</dt><dd id="product-onboarding-connection">Не подключён</dd></div><div><dt>Счёт агента</dt><dd id="product-onboarding-account">Не проверен</dd></div><div><dt>Доступно в Walt</dt><dd id="product-onboarding-balance">Неизвестно до получения ответа Walt</dd></div><div><dt>Защита авторизации</dt><dd id="product-storage">Проверяется</dd></div></dl>
+      <div class="product-setup-actions"><button id="product-connect" class="button button-primary">Подключить Walt</button><button id="product-funding" class="button button-secondary">Пополнить в Walt</button><button id="product-account-refresh" class="button button-secondary">Обновить состояние</button><button id="product-account-recover" class="button button-secondary">Сверить операции</button></div>
+      <p id="product-onboarding-message" class="product-note" role="status" aria-live="polite">Нажмите «Подключить Walt». Авторизация откроется в браузере.</p>
+      <p class="product-note">Пополните именно счёт агента Breakout Desk в Walt. Приложение не запрашивает seed-фразу или приватный ключ.</p>
+      <label class="product-standing-ack"><input id="product-auto-resume" type="checkbox"><span>Возобновлять одобренный автобот после перезапуска</span></label><p id="product-resume-note" class="product-note">Доступность проверяется.</p>
+      <div id="product-recovery" class="product-recovery" hidden><strong>Настройки риска требуют восстановления</strong><p id="product-recovery-error"></p><p>Восстановление создаст низкий профиль: 0,5% на сделку, общий риск 1%, капитал 5 USDT. Повреждённый файл сохранится в резервной копии. Торговля не запустится.</p><label class="product-standing-ack"><input id="product-recovery-ack" type="checkbox"><span>Разрешаю восстановить эти стандартные настройки.</span></label><button id="product-recovery-confirm" class="button button-secondary" disabled>Восстановить настройки риска</button></div>
+    </div></div>
+  </section>
+  <section id="product-start-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="product-start-title">
+    <div class="modal product-modal"><header class="modal-header"><div><span class="eyebrow">Одобрение автобота</span><h2 id="product-start-title">Проверить и запустить</h2><p>После одобрения алгоритм самостоятельно открывает и закрывает допустимые позиции в Walt.</p></div></header><div class="modal-body"><p id="product-start-policy" class="product-start-policy"></p><p id="product-start-account" class="product-note"></p><p id="product-start-resume" class="product-note"></p><p class="product-note">Отбирается сценарий по закрытым свечам и общим лимитам. Доходность не установлена; алгоритм может воздерживаться от входа.</p><label class="product-standing-ack"><input id="product-start-ack" type="checkbox"><span>Одобряю самостоятельную торговлю на указанном счёте в пределах этой политики риска.</span></label></div><footer class="modal-footer"><p id="product-start-expiry"></p><button id="product-start-cancel" class="button button-secondary">Отменить</button><button id="product-start-confirm" class="button button-primary" disabled>Одобрить и запустить</button></footer></div>
+  </section>
+  <section id="product-operator-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="product-operator-title">
+    <div class="modal product-modal"><header class="modal-header"><div><span class="eyebrow">Управление установкой</span><h2 id="product-operator-title">Устройства и исполнитель</h2><p>Пульты управляют одним исполнителем. Авторизация Walt остаётся на исполнителе.</p></div><button id="product-operator-close" class="tool-button" aria-label="Закрыть управление устройствами">Закрыть</button></header><div class="modal-body">
+      <dl class="product-onboarding-facts"><div><dt>Роль устройства</dt><dd id="product-operator-role">Не проверена</dd></div><div><dt>Алгоритм</dt><dd id="product-operator-runtime">Проверяется</dd></div></dl>
+      <div class="product-setup-actions"><button id="product-operator-refresh" class="button button-secondary">Обновить устройства</button><button id="product-operator-recover" class="button button-secondary">Сверить операции Walt</button></div>
+      <p id="product-operator-status" class="product-note" role="status">Обновите состояние исполнителя.</p>
+      <section class="product-operator-section"><h3>Подключить свой пульт</h3><p id="product-pairing-availability" class="product-note">Сопряжение требует уже работающего HTTPS-исполнителя. Это окно не включает сетевой сервер.</p><button id="product-pairing-create" class="button button-secondary" disabled>Создать одноразовый код</button>
+        <div id="product-pairing-details" class="product-pairing-details" hidden><label>HTTPS-адрес исполнителя<input id="product-pairing-origin" class="text-input" type="text" readonly autocomplete="off" spellcheck="false"></label><label>SHA-256 сертификата<input id="product-pairing-fingerprint" class="text-input" type="text" readonly autocomplete="off" spellcheck="false"></label><label>Одноразовый код<input id="product-pairing-code" class="text-input" type="text" readonly autocomplete="off" spellcheck="false"></label><p id="product-pairing-expiry" class="product-note"></p><p class="product-note">Проверьте отпечаток на своём другом устройстве до ввода кода. При закрытии этого окна код перестанет отображаться.</p></div>
+      </section>
+      <section class="product-operator-section"><h3>Подключённые устройства</h3><label class="product-controller-label" for="product-controller-select">Пульт управления<select id="product-controller-select" class="text-input" disabled><option value="">Устройства ещё не получены</option></select></label><p id="product-controller-description" class="product-note">Выберите устройство для отзыва доступа.</p><label class="product-standing-ack"><input id="product-controller-revoke-ack" type="checkbox" disabled><span>Подтверждаю отзыв доступа выбранного устройства.</span></label><button id="product-controller-revoke" class="button button-secondary" disabled>Отозвать доступ</button></section>
+      <section class="product-operator-section"><h3>Сменить исполнителя</h3><p class="product-note">Сначала остановите алгоритм. Передача требует отсутствия позиций и незавершённых заявок во всём каталоге Walt. Проверка не переносит ключи или средства. После отключения на новом устройстве потребуется отдельное подключение Walt и одобрение запуска.</p><button id="product-transfer-prepare" class="button button-secondary" disabled>Проверить возможность передачи</button>
+        <div id="product-transfer-review" class="product-reset-check" hidden><p id="product-transfer-message"></p><label class="product-standing-ack"><input id="product-transfer-ack" type="checkbox"><span>Подтверждаю отключение этого исполнителя и его авторизации Walt. Новый исполнитель подключу отдельно.</span></label><div class="product-reset-actions"><button id="product-transfer-cancel" class="button button-secondary">Отменить</button><button id="product-transfer-confirm" class="button button-primary" disabled>Отключить этого исполнителя</button></div></div>
+      </section>
+    </div></div>
+  </section>
+  <script src="transport.js"></script>
+  <script src="lightweight-charts.standalone.production.js"></script>
+  <script src="heatmap.js"></script>
+  <script src="analysis.js"></script>
+  <script src="desk.js"></script>
+  <script src="exchange.js"></script>
+  <script src="strategy_picker.js"></script>
+  <script src="workbench.js"></script>
+  <script src="decision_league.js"></script>
+  <script src="product_ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Opt-in closed-bar quality filters on an independent virtual catalog account.
+[bot]
+mode = "paper"
+profile = "isolated-walt-pro"
+universe = "walt_catalog"
+quote_currency = "USDT_SIM"
+initial_balance = "5"
+state_path = "data/pro.sqlite3"
+log_dir = "logs/pro"
+kill_file = "data/STOP"
+
+[external]
+block_new_entries = false
+known_open_symbols = []
+note = "Independent virtual account. Verified public source prices differ from Walt. No real orders."
+
+[feed]
+readiness_scope = "symbol"
+history_bars = 60
+recovery_max_bars = 4800
+
+[advanced]
+enabled = true
+rsi_period = 14
+rsi_long_min = "50"
+rsi_long_max = "78"
+rsi_short_min = "22"
+rsi_short_max = "50"
+min_efficiency = "0.25"
+min_trend_atr = "0.1"
+min_score = 65
+
+[risk]
+leverage = 1
+max_positions = 1
+per_trade_pct = "0.005"
+total_risk_pct = "0.01"
+daily_loss_pct = "0.02"
+max_drawdown_pct = "0.05"
+max_notional_pct = "0.4"
+reserve_quote = "0.5"
+fee_rate = "0.0009"
+slippage_bps = "100"
+funding_hourly = "0.0001"
+max_entries_per_day = 3
+max_consecutive_losses = 2
+cooldown_seconds = 1800
+max_hold_minutes = 60
+
+[telegram]
+enabled = false

@@ -1,0 +1,16 @@
+include README.md LICENSE requirements*.txt Dockerfile compose.yaml .env.example launch_desktop.pyw
+include BreakoutDesk.exe
+recursive-include assets *.ico *.svg *.cs
+recursive-include config *.toml *.json
+recursive-include docs *.md
+recursive-include scripts *.py
+recursive-include tests *.py *.cjs
+recursive-include examples *.csv
+recursive-include src/walt_breakout/ui *.html *.css *.js *.txt
+global-exclude *.pyc *.pyo
+global-exclude .env settings.json *.sqlite3 *.sqlite3-wal *.sqlite3-shm
+prune data
+prune logs
+prune .venv
+prune .pytest_cache
+prune .ruff_cache

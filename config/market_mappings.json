@@ -1,0 +1,409 @@
+{
+  "verified_at_utc": "2026-11-16T20:19:21.613850+00:00",
+  "source": "Hyperliquid documented allPerpMetas + Walt official contract catalog, exact symbol match only; multiple exact HIP-3 matches: largest documented 24h notional selected, not Walt execution prices",
+  "mappings": {
+    "HYPE": {
+      "provider_symbol": "HYPE",
+      "dex": ""
+    },
+    "AAVE": {
+      "provider_symbol": "AAVE",
+      "dex": ""
+    },
+    "ENA": {
+      "provider_symbol": "ENA",
+      "dex": ""
+    },
+    "CRV": {
+      "provider_symbol": "CRV",
+      "dex": ""
+    },
+    "ONDO": {
+      "provider_symbol": "ONDO",
+      "dex": ""
+    },
+    "ASTER": {
+      "provider_symbol": "ASTER",
+      "dex": ""
+    },
+    "JUP": {
+      "provider_symbol": "JUP",
+      "dex": ""
+    },
+    "ADA": {
+      "provider_symbol": "ADA",
+      "dex": ""
+    },
+    "VIRTUAL": {
+      "provider_symbol": "VIRTUAL",
+      "dex": ""
+    },
+    "PUMP": {
+      "provider_symbol": "PUMP",
+      "dex": ""
+    },
+    "LDO": {
+      "provider_symbol": "LDO",
+      "dex": ""
+    },
+    "PAXG": {
+      "provider_symbol": "PAXG",
+      "dex": ""
+    },
+    "BCH": {
+      "provider_symbol": "BCH",
+      "dex": ""
+    },
+    "HOOD": {
+      "provider_symbol": "xyz:HOOD",
+      "dex": "xyz"
+    },
+    "UNI": {
+      "provider_symbol": "UNI",
+      "dex": ""
+    },
+    "APT": {
+      "provider_symbol": "APT",
+      "dex": ""
+    },
+    "SEI": {
+      "provider_symbol": "SEI",
+      "dex": ""
+    },
+    "TRX": {
+      "provider_symbol": "TRX",
+      "dex": ""
+    },
+    "ARB": {
+      "provider_symbol": "ARB",
+      "dex": ""
+    },
+    "HBAR": {
+      "provider_symbol": "HBAR",
+      "dex": ""
+    },
+    "VVV": {
+      "provider_symbol": "VVV",
+      "dex": ""
+    },
+    "XPL": {
+      "provider_symbol": "XPL",
+      "dex": ""
+    },
+    "WLFI": {
+      "provider_symbol": "WLFI",
+      "dex": ""
+    },
+    "COIN": {
+      "provider_symbol": "xyz:COIN",
+      "dex": "xyz"
+    },
+    "PLTR": {
+      "provider_symbol": "xyz:PLTR",
+      "dex": "xyz"
+    },
+    "TSLA": {
+      "provider_symbol": "xyz:TSLA",
+      "dex": "xyz"
+    },
+    "AMZN": {
+      "provider_symbol": "xyz:AMZN",
+      "dex": "xyz"
+    },
+    "GOOGL": {
+      "provider_symbol": "xyz:GOOGL",
+      "dex": "xyz"
+    },
+    "META": {
+      "provider_symbol": "xyz:META",
+      "dex": "xyz"
+    },
+    "BNB": {
+      "provider_symbol": "BNB",
+      "dex": ""
+    },
+    "PENGU": {
+      "provider_symbol": "PENGU",
+      "dex": ""
+    },
+    "OP": {
+      "provider_symbol": "OP",
+      "dex": ""
+    },
+    "USELESS": {
+      "provider_symbol": "USELESS",
+      "dex": ""
+    },
+    "ZEC": {
+      "provider_symbol": "ZEC",
+      "dex": ""
+    },
+    "MON": {
+      "provider_symbol": "MON",
+      "dex": ""
+    },
+    "MEGA": {
+      "provider_symbol": "MEGA",
+      "dex": ""
+    },
+    "LIT": {
+      "provider_symbol": "LIT",
+      "dex": ""
+    },
+    "MSTR": {
+      "provider_symbol": "xyz:MSTR",
+      "dex": "xyz"
+    },
+    "FARTCOIN": {
+      "provider_symbol": "FARTCOIN",
+      "dex": ""
+    },
+    "ZRO": {
+      "provider_symbol": "ZRO",
+      "dex": ""
+    },
+    "DYDX": {
+      "provider_symbol": "DYDX",
+      "dex": ""
+    },
+    "CHIP": {
+      "provider_symbol": "CHIP",
+      "dex": ""
+    },
+    "MU": {
+      "provider_symbol": "xyz:MU",
+      "dex": "xyz"
+    },
+    "NATGAS": {
+      "provider_symbol": "xyz:NATGAS",
+      "dex": "xyz"
+    },
+    "BRENTOIL": {
+      "provider_symbol": "xyz:BRENTOIL",
+      "dex": "xyz"
+    },
+    "GME": {
+      "provider_symbol": "xyz:GME",
+      "dex": "xyz"
+    },
+    "MRNA": {
+      "provider_symbol": "xyz:MRNA",
+      "dex": "xyz"
+    },
+    "XMR": {
+      "provider_symbol": "XMR",
+      "dex": ""
+    },
+    "PYTH": {
+      "provider_symbol": "PYTH",
+      "dex": ""
+    },
+    "INTC": {
+      "provider_symbol": "xyz:INTC",
+      "dex": "xyz"
+    },
+    "AMD": {
+      "provider_symbol": "xyz:AMD",
+      "dex": "xyz"
+    },
+    "ORCL": {
+      "provider_symbol": "xyz:ORCL",
+      "dex": "xyz"
+    },
+    "CRWV": {
+      "provider_symbol": "xyz:CRWV",
+      "dex": "xyz"
+    },
+    "TSM": {
+      "provider_symbol": "xyz:TSM",
+      "dex": "xyz"
+    },
+    "BIO": {
+      "provider_symbol": "BIO",
+      "dex": ""
+    },
+    "MRVL": {
+      "provider_symbol": "xyz:MRVL",
+      "dex": "xyz"
+    },
+    "CBRS": {
+      "provider_symbol": "xyz:CBRS",
+      "dex": "xyz"
+    },
+    "BABA": {
+      "provider_symbol": "xyz:BABA",
+      "dex": "xyz"
+    },
+    "ZHIPU": {
+      "provider_symbol": "xyz:ZHIPU",
+      "dex": "xyz"
+    },
+    "FIL": {
+      "provider_symbol": "FIL",
+      "dex": ""
+    },
+    "BE": {
+      "provider_symbol": "xyz:BE",
+      "dex": "xyz"
+    },
+    "SKHY": {
+      "provider_symbol": "xyz:SKHY",
+      "dex": "xyz"
+    },
+    "ANSEM": {
+      "provider_symbol": "para:ANSEM",
+      "dex": "para"
+    },
+    "STABLE": {
+      "provider_symbol": "STABLE",
+      "dex": ""
+    },
+    "XLM": {
+      "provider_symbol": "XLM",
+      "dex": ""
+    },
+    "OURA": {
+      "provider_symbol": "xyz:OURA",
+      "dex": "xyz"
+    },
+    "XRP": {
+      "provider_symbol": "XRP",
+      "dex": ""
+    },
+    "LINK": {
+      "provider_symbol": "LINK",
+      "dex": ""
+    },
+    "AVAX": {
+      "provider_symbol": "AVAX",
+      "dex": ""
+    },
+    "NEAR": {
+      "provider_symbol": "NEAR",
+      "dex": ""
+    },
+    "DOT": {
+      "provider_symbol": "DOT",
+      "dex": ""
+    },
+    "GRAM": {
+      "provider_symbol": "GRAM",
+      "dex": ""
+    },
+    "TAO": {
+      "provider_symbol": "TAO",
+      "dex": ""
+    },
+    "BTC": {
+      "provider_symbol": "BTC",
+      "dex": ""
+    },
+    "POL": {
+      "provider_symbol": "POL",
+      "dex": ""
+    },
+    "TRUMP": {
+      "provider_symbol": "TRUMP",
+      "dex": ""
+    },
+    "SUI": {
+      "provider_symbol": "SUI",
+      "dex": ""
+    },
+    "SOL": {
+      "provider_symbol": "SOL",
+      "dex": ""
+    },
+    "DOGE": {
+      "provider_symbol": "DOGE",
+      "dex": ""
+    },
+    "WIF": {
+      "provider_symbol": "WIF",
+      "dex": ""
+    },
+    "WLD": {
+      "provider_symbol": "WLD",
+      "dex": ""
+    },
+    "LITE": {
+      "provider_symbol": "xyz:LITE",
+      "dex": "xyz"
+    },
+    "NOW": {
+      "provider_symbol": "xyz:NOW",
+      "dex": "xyz"
+    },
+    "SPCX": {
+      "provider_symbol": "xyz:SPCX",
+      "dex": "xyz"
+    },
+    "SOXL": {
+      "provider_symbol": "xyz:SOXL",
+      "dex": "xyz"
+    },
+    "XIAOMI": {
+      "provider_symbol": "io:XIAOMI",
+      "dex": "io"
+    },
+    "BOT": {
+      "provider_symbol": "xyz:BOT",
+      "dex": "xyz"
+    },
+    "RKLB": {
+      "provider_symbol": "xyz:RKLB",
+      "dex": "xyz"
+    },
+    "DELL": {
+      "provider_symbol": "xyz:DELL",
+      "dex": "xyz"
+    },
+    "IBM": {
+      "provider_symbol": "xyz:IBM",
+      "dex": "xyz"
+    },
+    "ETH": {
+      "provider_symbol": "ETH",
+      "dex": ""
+    },
+    "MINIMAX": {
+      "provider_symbol": "xyz:MINIMAX",
+      "dex": "xyz"
+    },
+    "NVDA": {
+      "provider_symbol": "xyz:NVDA",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    },
+    "AAPL": {
+      "provider_symbol": "xyz:AAPL",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    },
+    "SNDK": {
+      "provider_symbol": "xyz:SNDK",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    },
+    "CRCL": {
+      "provider_symbol": "xyz:CRCL",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    },
+    "DRAM": {
+      "provider_symbol": "xyz:DRAM",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    },
+    "AVGO": {
+      "provider_symbol": "xyz:AVGO",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    },
+    "NBIS": {
+      "provider_symbol": "xyz:NBIS",
+      "dex": "xyz",
+      "selection": "Exact underlying symbol; highest public 24h notional among matching providers at verification"
+    }
+  }
+}

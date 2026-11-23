@@ -1,0 +1,42 @@
+[Unit]
+Description=Breakout Desk private trading terminal
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=breakout-desk
+Group=breakout-desk
+WorkingDirectory=/var/lib/breakout-desk
+Environment=BREAKOUT_DATA_DIR=/var/lib/breakout-desk
+Environment=BREAKOUT_CREDENTIALS_KEY_FILE=%d/breakout-key
+Environment=BREAKOUT_GATEWAY_BIN=/opt/breakout-desk/bin/breakout-gateway
+LoadCredentialEncrypted=breakout-key:/etc/credstore.encrypted/breakout-desk.key
+ExecStart=/opt/breakout-desk/venv/bin/walt-breakout-server --host 127.0.0.1 --port 8765
+StateDirectory=breakout-desk
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=45
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/breakout-desk
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools==84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "walt-breakout-bot"
+version = "1.0.0rc1"
+description = "Breakout Desk: market terminal, paper strategy and opt-in Walt MCP execution"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["websockets==15.0.1"]
+license = "MIT"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "ruff==0.11.13",
+    "build==1.2.2.post1",
+    "mypy==1.19.1",
+    "bandit==1.9.4",
+]
+desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
+live = ["mcp==2.3.0", "cryptography==50.0.2"]
+server = ["mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
+
+[project.scripts]
+walt-breakout = "walt_breakout.cli:main"
+walt-breakout-remote = "walt_breakout.remote:main"
+walt-breakout-server = "walt_breakout.go_server:main"
+walt-breakout-python-server = "walt_breakout.api_server:main"
+walt-breakout-migrate = "walt_breakout.app_paths:migration_main"
+
+[project.gui-scripts]
+walt-breakout-desktop = "walt_breakout.terminal:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+walt_breakout = ["ui/*.html", "ui/*.css", "ui/*.js", "ui/*.txt", "resources/config/*.toml", "resources/config/*.json", "resources/assets/*.ico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".pytest-tmp", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+# Type-check a curated, already-typed core: risk sizing, config validation,
+# the ledger lock and the secret/transport boundary. The wider UI/orchestration
+# layer is intentionally dynamic and will be added incrementally.
+[tool.mypy]
+python_version = "3.11"
+platform = "linux"
+ignore_missing_imports = true
+follow_imports = "silent"
+files = [
+    "src/walt_breakout/models.py",
+    "src/walt_breakout/risk.py",
+    "src/walt_breakout/config.py",
+    "src/walt_breakout/protection_math.py",
+    "src/walt_breakout/api_security.py",
+    "src/walt_breakout/peer_transport.py",
+    "src/walt_breakout/secret_store.py",
+    "src/walt_breakout/store.py",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "build", "dist", ".venv", "network"]
+
+

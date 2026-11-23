@@ -1,0 +1,11 @@
+# Local educational placeholder. No wallet endpoint, authentication protocol,
+# signing scheme, API key or live order method is supplied by this project.
+# These values do not activate a connection; use the desktop settings panel.
+[wallet]
+provider = "walt" # or "telegram_wallet"; neither provider has a live implementation
+base_url = "" # Only a verified official public HTTPS base URL supplied by you
+docs_url = "" # Official documentation to be reviewed before future integration
+remember_secrets = false # Windows DPAPI only; Linux always session memory
+# Enter API key/optional secret in password fields in the application.
+# Never put a seed phrase, wallet private key, Telegram bot token or session
+# cookie here. Real execution is always disabled in this release.

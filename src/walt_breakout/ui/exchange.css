@@ -1,0 +1,116 @@
+/* Exchange workspace: executable order controls, neutral palette, explicit modes. */
+:root{--bg:#131619;--surface:#1a1e22;--surface-raised:#23282e;--surface-hover:#292f36;--border:#3b4249;--border-soft:#2d343a;--text:#e2e5e8;--muted:#9aa3ad;--subtle:#6f7b87;--green:#6bc4a0;--red:#e0888f;--blue:#a5bacb;--radius:3px}
+.shell{min-width:1000px;min-height:650px}
+.rail{width:92px;flex:0 0 92px;padding:13px 8px;background:#171a1d}
+.rail-logo{margin-bottom:17px;width:43px;height:43px}
+.rail-nav{gap:5px}
+.rail-button{width:74px;min-height:55px;height:55px;flex-direction:column;gap:6px;border-radius:3px;font-size:9px;line-height:1.1;color:#919ba6}
+.rail-button svg{width:18px;height:18px}
+.rail-button.active,.rail-button:hover{background:#2c343b;border-color:#414b55;color:#e0e8ee}
+.rail-button.active::before,.rail-button.is-active::before{left:-9px;background:#a4b5c2;height:24px}
+.rail-bottom{gap:0}.rail-paper{margin-top:8px}
+.appbar-brand{font-size:13px;gap:9px}.appbar{padding:0 14px;gap:14px}
+.appbar-actions{gap:10px}.appbar-context{font-size:10px}
+.workspace{grid-template-columns:174px minmax(0,1fr)272px;gap:9px;padding:10px;position:relative}
+.terminal{min-width:0;grid-template-rows:60px minmax(250px,1fr)190px}
+.terminal.data-expanded{grid-template-rows:60px minmax(190px,1fr)320px}
+.watchlist{background:#1a1e22}
+.watchlist .panel-title{padding:0 12px}.watchlist .watch-item{padding:8px 9px;gap:7px}
+.watchlist .watch-meta{min-width:0}.watchlist .watch-symbol{font-size:11px}.watchlist .watch-meta small{font-size:9px;max-width:66px;overflow:hidden;text-overflow:ellipsis}
+.watchlist .watch-quote{min-width:60px;font-size:10px}.watchlist .asset-mark{width:27px;height:27px;font-size:14px;flex:0 0 27px}
+.watchlist .asset-mark{display:none}.workspace.catalog-open .watchlist .asset-mark{display:inline-flex}
+.watch-bottom{padding:11px 12px}.watch-details{font-size:9px}.watchlist-tools{padding:12px 10px}.watchlist-filters{grid-template-columns:1fr;gap:6px}
+.watchlist-head{font-size:9px;padding:0 12px 9px}.market-search{font-size:10px}
+.market-header{gap:12px;padding:0 15px;background:#1b2025}.market-title{font-size:14px}.market-price{font-size:22px}
+.market-header .asset-mark{width:30px;height:30px;font-size:17px}.market-identity{gap:9px}.market-price-block{margin-left:0}
+.ohlc-strip{gap:13px}.ohlc-item{font-size:9px}.market-name{font-size:9px}
+.exchange-catalog-toggle{height:26px;padding:0 8px;border:1px solid #3b4650;font-size:10px;margin-left:auto;display:none}
+.chart-toolbar,.data-tabs,.terminal-table th{background:#1c2126}
+.chart-toolbar{padding:0 12px}.chart-panel,#chart{background:#15191d}
+.data-tabs{gap:13px;padding:0 12px;min-height:40px;height:40px;overflow-x:auto;flex-shrink:0;scrollbar-width:thin}
+.data-tab{font-size:10px;flex:none}.data-panel-tag{display:none}.data-panel-toggle{margin-left:auto;font-size:9px;flex:none}
+.terminal-table th{height:31px;white-space:nowrap}.terminal-table td{height:45px;padding:8px 10px}.terminal-table{font-size:10px}
+.terminal-table button{font-size:10px}.tab-count{font-size:9px;min-width:15px;margin-left:3px}
+.exchange-sidebar{min-width:0;min-height:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:1px}
+.exchange-ticket,.exchange-account-card,.exchange-bot-card{border:1px solid #323a42;border-radius:3px;background:#1c2126;padding:13px;flex:none}
+.exchange-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-width:0}
+.exchange-card-heading h2{font-size:12px;font-weight:500;margin:0;white-space:nowrap;color:#e0e4e7}.exchange-card-heading>span{font-size:9px;color:#a2b0bb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exchange-ticket .exchange-card-heading>span{font-size:11px;font-family:Consolas,monospace;color:#d7e1e8}
+.exchange-field{display:flex;flex-direction:column;gap:6px;font-size:10px;min-width:0;margin-bottom:12px;color:#a4afb9}
+.exchange-field>span{display:flex;align-items:center;gap:4px}.exchange-field b{font-weight:400;color:#bac6ce}
+.exchange-field .text-input{width:100%;min-width:0;height:34px;min-height:34px;border:1px solid #3a4651;border-radius:3px;background:#151b20;color:#e0e8ed;padding:7px 9px;font-size:11px;font-variant-numeric:tabular-nums}
+.exchange-field .text-input:focus{border-color:#8398aa;box-shadow:none;outline:0}
+.exchange-field .text-input::placeholder{color:#778795;font-size:10px}
+.exchange-field small{color:#7f8d9a;font-size:9px;line-height:1.5}
+.exchange-mode-field{margin-bottom:11px}.exchange-mode-field>span{font-size:9px;color:#8896a3}
+.exchange-mode-field select{font-size:10px!important;height:31px!important;min-height:31px!important}
+.exchange-side-switch{display:grid;grid-template-columns:1fr 1fr;padding:3px;border:1px solid #39434c;background:#151b1f;gap:3px;border-radius:3px}
+.exchange-side{border:1px solid transparent;background:transparent;color:#a8b4bd;border-radius:2px;font-size:10px;padding:7px 3px;white-space:nowrap;cursor:pointer}
+.exchange-side.long.active{background:#25443c;border-color:#446f5d;color:#91d3b4}.exchange-side.short.active{background:#4b3035;border-color:#795058;color:#efb3b7}
+.exchange-side:not(.active):hover{background:#293139}
+.exchange-order-type{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#9ba9b5;padding:12px 0}
+.exchange-order-type span:first-child{border-bottom:1px solid #99a8b3;color:#d0dce4;padding-bottom:5px}
+.exchange-price-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exchange-price-fields .exchange-field{margin-bottom:10px}
+.exchange-preset-heading{display:flex;justify-content:space-between;gap:6px;color:#8393a0;font-size:8px;line-height:1.5;margin:0 0 6px}.exchange-preset-heading>span:last-child{font-family:Consolas,monospace;color:#acb9c3}
+.exchange-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px}
+.exchange-presets button{border:1px solid #37434d;background:#222b32;color:#9dabb7;border-radius:2px;font-size:8px;padding:5px 2px;white-space:nowrap}
+.exchange-presets button:hover:not(:disabled){border-color:#697f91;color:#d7e4ec;background:#2e3a44}
+.exchange-presets button:disabled{opacity:.4;cursor:default}
+.exchange-ticket-summary{display:flex;justify-content:space-between;gap:9px;margin:10px 0 12px;color:#8d9ca8;font-size:9px}.exchange-ticket-summary strong{font-size:9px;font-weight:400;color:#acbdc9;white-space:nowrap}
+.exchange-submit{width:100%;height:34px;border:1px solid #4d826b;background:#325d4e;color:#d8f0e4;font-size:11px;font-weight:500;border-radius:3px}
+.exchange-submit:hover:not(:disabled){background:#3e715e;border-color:#79ad96}.exchange-submit.short{background:#684148;border-color:#945d65;color:#f4dade}.exchange-submit.short:hover:not(:disabled){background:#81515a}
+.exchange-submit:disabled{opacity:.42;cursor:default}
+.exchange-feedback{font-size:10px;line-height:1.65;color:#9baab6;overflow-wrap:anywhere;margin:10px 0 0;min-height:30px}
+.exchange-ticket .exchange-feedback{font-size:9px;line-height:1.6;min-height:29px}
+.exchange-account-card{background:#1b2024}.exchange-account-card .exchange-card-heading{margin-bottom:8px}
+.exchange-account-balance{display:flex;align-items:baseline;gap:7px}.exchange-account-balance strong{font-size:25px;font-weight:400;font-variant-numeric:tabular-nums;color:#e3e9ed}.exchange-account-balance span{font-size:9px;color:#9aa9b5}
+.exchange-account-card p{font-size:9px;line-height:1.6;color:#7e8e9b;margin:6px 0 9px}
+.exchange-account-actions{display:flex;gap:6px}.exchange-account-actions .button{flex:1;height:28px;min-height:28px;padding:5px 6px;font-size:9px;white-space:nowrap;background:#252d34;border-color:#3b4955}
+.exchange-enable{margin:9px 0 0;width:100%;border:1px solid #4c625a;background:#263c34;color:#bbd5c7;font-size:9px;padding:7px 6px;border-radius:3px;line-height:1.3}
+.exchange-enable:disabled{color:#788a81;border-color:#35483e;background:#223027;cursor:default}
+.exchange-text-button{border:0;background:none;padding:8px 0 0;text-align:left;color:#9fb5c7;font-size:9px;line-height:1.5;cursor:pointer}.exchange-text-button:hover{color:#d3e0eb;text-decoration:underline}
+.exchange-bot-card .exchange-card-heading{margin-bottom:7px}.exchange-bot-card>p{font-size:9px;line-height:1.6;color:#8e9fab;margin:5px 0 10px}
+.exchange-bot-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.exchange-bot-actions .button{height:28px;min-height:28px;padding:4px 5px;font-size:9px}.exchange-bot-actions .button:disabled{opacity:.4}
+.exchange-table-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 12px;min-height:29px;background:#1b232a;border-bottom:1px solid #2c3a45;color:#9caebc;font-size:9px}
+#exchange-pnl-note{font-size:8px;color:#7f93a3;white-space:nowrap}
+.exchange-position-table{min-width:700px}.exchange-position-source{display:block;font-size:8px;color:#778b9a;line-height:1.5;margin-top:2px;font-weight:400}
+.exchange-symbol-button{background:none;border:0;font-size:10px;color:#c9dbe7;padding:0;cursor:pointer}.exchange-symbol-button:hover{text-decoration:underline}
+.exchange-row-actions{display:flex;gap:4px}.exchange-row-actions button{border:1px solid #3e505d;background:#24313b;color:#b9ccd9;padding:5px 6px;font-size:9px;border-radius:2px;white-space:nowrap}.exchange-row-actions button:last-child{color:#d7b4b8;border-color:#5c444a;background:#3b2d31}.exchange-row-actions button:hover:not(:disabled){filter:brightness(1.3)}.exchange-row-actions button:disabled{opacity:.35;cursor:default}
+.exchange-table-empty{padding:19px;color:#8497a6;font-size:10px}
+.exchange-review-modal{width:min(650px,100%)}.exchange-protection-modal{width:min(500px,100%)}.exchange-account-modal{width:min(650px,100%)}
+.exchange-review-modal .modal-header,.exchange-protection-modal .modal-header,.exchange-account-modal .modal-header{padding:18px 22px}.exchange-review-modal .modal-body,.exchange-protection-modal .modal-body,.exchange-account-modal .modal-body{padding:17px 22px}
+.exchange-review-modal .modal-footer,.exchange-protection-modal .modal-footer{padding:14px 22px;gap:10px}.exchange-review-modal .modal-footer>span{font-size:9px;color:#9fadb7;margin-right:auto}
+.exchange-review-summary{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.exchange-review-summary strong{font-size:17px;font-weight:500;color:#d7e5ef}.exchange-review-summary strong span{font-size:12px;margin-left:7px}.exchange-review-summary>span{font-size:10px;color:#b6a78b}
+.exchange-review-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:0}.exchange-review-grid>div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #36434e;min-width:0}.exchange-review-grid dt{font-size:10px;color:#8f9eaa;line-height:1.5}.exchange-review-grid dd{font-size:11px;margin:0;text-align:right;color:#cbdbe7;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.exchange-warnings{font-size:10px;line-height:1.7;color:#c1ad87;border-left:2px solid #8a7148;padding:9px 12px;background:#3a322544;margin-top:15px}.exchange-warnings strong{font-weight:500}.exchange-warnings ul{margin:5px 0 0;padding-left:16px}
+.exchange-review-ack{margin-top:18px;color:#d0c6b4;font-size:11px;line-height:1.7}.exchange-review-ack input{accent-color:#719481;width:15px;height:15px;flex:none}
+.exchange-account-steps{counter-reset:account;list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:18px}.exchange-account-steps li{position:relative;padding-left:32px}.exchange-account-steps li::before{counter-increment:account;content:counter(account);position:absolute;left:0;top:1px;width:22px;height:22px;border:1px solid #475d6c;border-radius:3px;text-align:center;line-height:20px;color:#a6bdce;font-size:10px}.exchange-account-steps strong{display:block;color:#c7d9e6;font-size:12px;font-weight:500;margin-bottom:5px}.exchange-account-steps span{display:block;color:#91a2af;line-height:1.7;font-size:11px}
+.exchange-account-facts{margin:0}.exchange-account-facts>div{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid #35434e;padding:10px 0;font-size:10px;line-height:1.7}.exchange-account-facts dt{color:#8b9dab}.exchange-account-facts dd{color:#c4d5e2;margin:0;text-align:right}
+.exchange-account-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.exchange-account-modal-actions .button{font-size:10px;padding:8px 11px;min-height:31px}.exchange-account-modal-actions .exchange-text-button{width:100%}
+.bot-sidebar{z-index:16;right:291px;width:318px;background:#20272d;border-color:#49545e}
+.workspace.chart-focused{grid-template-columns:minmax(0,1fr)}.workspace.chart-focused>.exchange-sidebar{display:none}.workspace.chart-focused .terminal{grid-template-rows:60px minmax(0,1fr)}
+.app-footer{font-size:9px;background:#181c20;border-top-color:#2e353c}
+@media(max-width:1279px){
+ .rail{width:82px;flex-basis:82px;padding-left:6px;padding-right:6px}.rail-button{width:68px;font-size:9px}.rail-button.active::before,.rail-button.is-active::before{left:-7px}
+ .workspace{grid-template-columns:minmax(0,1fr)252px}
+ .workspace>.watchlist{display:none}
+ .workspace.catalog-open>.watchlist{display:flex;position:absolute;left:10px;top:10px;bottom:10px;width:224px;z-index:15;box-shadow:12px 0 30px #0006;border-color:#52616d}
+ .exchange-catalog-toggle{display:block}.ohlc-strip{display:none}
+ .appbar-brand{font-size:12px}.appbar-actions{gap:7px}.appbar-context{display:none}.appbar{gap:10px;padding:0 12px}
+ .desk-header-button{font-size:9px;padding:0 7px}.status-pill{font-size:8px;padding:5px 6px}
+ .bot-sidebar{right:271px;width:308px}
+ .exchange-ticket,.exchange-account-card,.exchange-bot-card{padding:11px}
+ .exchange-field{font-size:9px}.exchange-side{font-size:9px}
+ .market-header{padding:0 12px}.market-price{font-size:21px}
+ .data-tabs{gap:11px}.data-tab{font-size:9px}.data-panel-toggle{display:none}
+ .manual-ideas-panel{width:204px;font-size:9px}.manual-ideas-panel>summary{font-size:10px}
+}
+@media(max-height:810px){
+ .terminal{grid-template-rows:56px minmax(235px,1fr)165px}.terminal.data-expanded{grid-template-rows:56px minmax(180px,1fr)285px}
+ .workspace.chart-focused .terminal{grid-template-rows:56px minmax(0,1fr)}
+ .exchange-sidebar{gap:7px}.exchange-ticket,.exchange-account-card,.exchange-bot-card{padding-top:11px;padding-bottom:11px}
+ .exchange-field{margin-bottom:9px}.exchange-card-heading{margin-bottom:9px}.exchange-order-type{padding:9px 0}.exchange-ticket-summary{margin:8px 0 10px}
+ .exchange-field .text-input{height:31px;min-height:31px;padding:6px 8px}.exchange-ticket .exchange-feedback{font-size:8px}.exchange-presets{margin-bottom:10px}
+ .exchange-review-modal .modal-header,.exchange-account-modal .modal-header{padding:14px 20px}.exchange-review-modal .modal-body,.exchange-account-modal .modal-body{padding:14px 20px}
+ .exchange-review-grid>div{padding:8px 0}
+}

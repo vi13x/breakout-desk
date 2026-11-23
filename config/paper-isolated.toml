@@ -1,0 +1,53 @@
+# Isolated VIRTUAL $5 experiment. Does not represent free funds in Walt.
+# Fractional-size rules below are artificial and unsuitable for live trading.
+[bot]
+mode = "paper"
+profile = "isolated-virtual-five"
+quote_currency = "USDT_SIM"
+initial_balance = "5"
+symbols = ["BTC", "ETH", "SOL", "HYPE"]
+state_path = "data/isolated.sqlite3"
+log_dir = "logs/isolated"
+kill_file = "data/STOP"
+
+[external]
+block_new_entries = false
+known_open_symbols = []
+note = "Separate virtual account. Real SOL/HYPE exposure remains in Walt and is never managed here."
+
+[risk]
+per_trade_pct = "0.005"
+total_risk_pct = "0.01"
+daily_loss_pct = "0.02"
+max_drawdown_pct = "0.05"
+max_notional_pct = "0.4"
+reserve_quote = "0.5"
+fee_rate = "0.0009"
+slippage_bps = "10"
+funding_hourly = "0.0001"
+leverage = 1
+max_positions = 1
+max_entries_per_day = 3
+max_consecutive_losses = 2
+cooldown_seconds = 1800
+max_hold_minutes = 60
+
+[telegram]
+enabled = false
+
+[markets.BTC]
+qty_step = "0.00000001"
+min_qty = "0.00000001"
+min_margin = "0.10"
+[markets.ETH]
+qty_step = "0.000001"
+min_qty = "0.000001"
+min_margin = "0.10"
+[markets.SOL]
+qty_step = "0.001"
+min_qty = "0.001"
+min_margin = "0.10"
+[markets.HYPE]
+qty_step = "0.001"
+min_qty = "0.001"
+min_margin = "0.10"
