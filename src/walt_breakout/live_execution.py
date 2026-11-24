@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .decision_cards import decision_metadata as make_decision_metadata
 from .live_planning import LiveBlocked, available_balance, expiry_ms, millis, plan_open
-from .models import dec, jsonable
+from .models import ZERO, dec, jsonable
 from .position_loop import PositionCheckLoop
 from .position_policy import capture_position_policy, policy_context, recorded_position_policy
 from .protection_math import convert_margin_roi, plan_margin_roi_open, validate_frozen_roi_open
@@ -68,6 +68,7 @@ class LiveExecution:
         self._sync_retry_at = 0.0
         self._monitor_started_ms = millis()
         self._last_recovery_at = 0.0
+        self._marks = {}
         self._account_sync = {
             "target_interval_seconds": 1,
             "in_flight": False,
@@ -417,6 +418,7 @@ class LiveExecution:
             "openings": openings,
             "closed": closed,
             "in_flight": in_flight,
+            "marks": copy.deepcopy(self._marks),
         }
         with self._management_lock:
             context["revision"] = self._management["revision"] + 1
@@ -464,6 +466,26 @@ class LiveExecution:
         if policy is None:
             return {**result, "reason": "legacy_or_corrupt_position_policy"}
         held = max(0, context["at_ms"] - expiry_ms(position["created_at"]))
+        mark_raw = context.get("marks", {}).get(contract)
+        reference_raw = own["summary"].get("reference")
+        side = position.get("side") or own["summary"].get("side")
+        if mark_raw and reference_raw and side in {"long", "short"} and held >= 60_000:
+            try:
+                mark, reference = dec(mark_raw), dec(reference_raw)
+            except (ValueError, TypeError):
+                mark = reference = ZERO
+            if mark > 0 and reference > 0:
+                # A closed candle back at the entry level means the breakout
+                # thesis no longer holds; do not wait for the hard stop.
+                boundary = reference * (Decimal("0.998") if side == "long" else Decimal("1.002"))
+                invalid = mark <= boundary if side == "long" else mark >= boundary
+                if invalid:
+                    return {
+                        **result,
+                        "held_ms": held,
+                        "reason": "thesis_invalidated: цена вернулась к уровню входа",
+                        "action": "close",
+                    }
         return {
             **result,
             "held_ms": held,
@@ -505,6 +527,13 @@ class LiveExecution:
                 try:
                     self._exit_jobs.put_nowait({**result, "generation": generation, "key": key})
                     self._exit_keys.add(key)
+                    self._emit(
+                        {
+                            "type": "live_exit_queued",
+                            "symbol": result["symbol"],
+                            "reason": result["reason"],
+                        }
+                    )
                 except queue.Full:
                     break
 
@@ -984,6 +1013,19 @@ class LiveExecution:
                     c["base_asset"]: c for c in rows_contracts if isinstance(c, dict)
                 }
                 self._contracts_at = time.monotonic()
+            marks = {}
+            for p in rows:
+                symbol = p.get("contract_base_asset")
+                if not isinstance(symbol, str) or not symbol:
+                    continue
+                try:
+                    quote = self._read("perps_latest_rate", {"marketId": symbol + "-USD-PERP"})
+                    rate = dec(quote.get("rate")) if isinstance(quote, dict) else ZERO
+                    if rate > 0:
+                        marks[p.get("contract_id")] = str(rate)
+                except (ValueError, TypeError, KeyError, OSError, RuntimeError):
+                    continue
+            self._marks = marks
             with self._lock:
                 self._account = {
                     "available": str(amount),

@@ -191,6 +191,11 @@ Node в системе отсутствует; для локальной про�
   `min_position_quote = 6` (≈7,5 USDT на сделку). `min_position_quote` теперь поле политики
   риска (`risk_profiles.py`), хранится в `trading-preferences.json`, миграция v3 заполняет
   старые файлы значением 1.2.
+- Ранний выход по invalidate тезиса: `_refresh_readback` читает `perps_latest_rate` и кладёт
+  цены в `self._marks` → `_inspection_context` → `_inspect_position`. Если после 60 сек
+  цена вернулась к уровню входа (long ≤ reference×0.998 / short ≥ ×1.002), позиция ставится
+  в очередь закрытия с причиной `thesis_invalidated` — не ждём жёсткого SL. Событие
+  `live_exit_queued` уходит в журнал/уведомления.
 - **Не предлагать снова веб/Mini App/браузер**, пока пользователь явно не попросит обратно.
 
 ---

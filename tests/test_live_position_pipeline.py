@@ -82,6 +82,29 @@ def due_results(service):
     return [service._inspect_position(p, context) for p in context["account"]["positions"]], context
 
 
+def test_position_closed_when_price_returns_to_entry(pipeline):
+    service, client = pipeline
+    seed_positions(service, client)
+    context = service._inspection_context()
+    context["marks"] = {0: "99"}
+    context["openings"][0]["summary"]["reference"] = "100"
+    context["at_ms"] += 120_000  # past the noise window, well before max hold
+    result = service._inspect_position(context["account"]["positions"][0], context)
+    assert result["action"] == "close"
+    assert "thesis_invalidated" in result["reason"]
+
+
+def test_position_kept_while_price_holds_above_entry(pipeline):
+    service, client = pipeline
+    seed_positions(service, client)
+    context = service._inspection_context()
+    context["marks"] = {0: "101"}
+    context["openings"][0]["summary"]["reference"] = "100"
+    context["at_ms"] += 120_000
+    result = service._inspect_position(context["account"]["positions"][0], context)
+    assert result["action"] == "none"
+
+
 def wait_until(predicate, timeout=1.8):
     deadline = time.perf_counter() + timeout
     while time.perf_counter() < deadline:
