@@ -10,9 +10,9 @@ from .strategy_catalog import STRATEGY_MODES
 PROFILE_IDS = ("low", "medium", "high")
 PROFILE_NAMES = {"low": "Низкий", "medium": "Средний", "high": "Высокий"}
 DECIMAL_LIMITS = {
-    "per_trade_pct": ("0.0005", "0.02", "0.005"),
-    "manual_per_trade_pct": ("0.0005", "0.03", "0.005"),
-    "total_risk_pct": ("0.001", "0.05", "0.01"),
+    "per_trade_pct": ("0.0005", "0.20", "0.005"),
+    "manual_per_trade_pct": ("0.0005", "0.30", "0.005"),
+    "total_risk_pct": ("0.001", "0.50", "0.01"),
     "daily_loss_pct": ("0.001", "0.10", "0.02"),
     "max_drawdown_pct": ("0.005", "0.25", "0.05"),
     "max_notional_pct": ("0.01", "0.95", "0.25"),
