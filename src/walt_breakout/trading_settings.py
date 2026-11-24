@@ -222,10 +222,14 @@ class TradingSettingsStore:
             if not isinstance(profiles, dict) or profiles.keys() != set(PROFILE_IDS):
                 raise ValueError()
             for identifier in PROFILE_IDS:
-                if (
-                    not isinstance(profiles[identifier], dict)
-                    or profiles[identifier].keys() != RISK_FIELDS
-                ):
+                profile = profiles[identifier]
+                if not isinstance(profile, dict):
+                    raise ValueError()
+                # v3 files predate min_position_quote; fill the neutral default.
+                if profile.keys() - {"min_position_quote"} != RISK_FIELDS - {"min_position_quote"}:
+                    raise ValueError()
+                profile.setdefault("min_position_quote", "0")
+                if profile.keys() != RISK_FIELDS:
                     raise ValueError()
                 profiles[identifier] = validate_policy(
                     {"risk": profiles[identifier]}, default_policy()

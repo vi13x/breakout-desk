@@ -35,7 +35,6 @@ daily_loss_pct = "0.02"
 max_drawdown_pct = "0.05"
 max_notional_pct = "0.4"
 reserve_quote = "0.5"
-min_position_quote = "1.2"
 fee_rate = "0.0009"
 # Conservative static assumption based on the read-only contract snapshot, NOT a fill guarantee.
 slippage_bps = "100"
