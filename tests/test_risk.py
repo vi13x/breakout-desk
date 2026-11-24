@@ -101,6 +101,15 @@ def test_loss_streak_and_daily_entry_count(cfg, account, signal, quote):
     assert entry_gate(account, cfg, signal, quote, AT) == "daily_entry_limit"
 
 
+def test_disabled_daily_limits_remove_entry_and_loss_gates(cfg, account, signal, quote):
+    cfg = replace(cfg, risk=replace(cfg.risk, daily_loss_pct=dec("0"), max_entries_per_day=0))
+    account.day_entries = 99
+    account.day_start_equity = account.equity() + dec("10")
+    assert update_limits(account, cfg) == ""
+    assert entry_gate(account, cfg, signal, quote, AT) != "daily_entry_limit"
+    assert entry_gate(account, cfg, signal, quote, AT) != "daily_loss_limit"
+
+
 def test_cooldown(cfg, account, signal, quote):
     account.next_entry_ms = AT + 1000
     assert entry_gate(account, cfg, signal, quote, AT) == "cooldown"

@@ -13,7 +13,7 @@ DECIMAL_LIMITS = {
     "per_trade_pct": ("0.0005", "0.20", "0.005"),
     "manual_per_trade_pct": ("0.0005", "0.30", "0.005"),
     "total_risk_pct": ("0.001", "0.50", "0.01"),
-    "daily_loss_pct": ("0.001", "0.10", "0.02"),
+    "daily_loss_pct": ("0", "0.10", "0.02"),
     "max_drawdown_pct": ("0.005", "0.25", "0.05"),
     "max_notional_pct": ("0.01", "0.95", "0.25"),
     "min_position_quote": ("0", "1000", "1.2"),
@@ -23,7 +23,7 @@ DECIMAL_LIMITS = {
 }
 INTEGER_LIMITS = {
     "max_positions": (1, 10, 1),
-    "max_entries_per_day": (1, 100, 3),
+    "max_entries_per_day": (0, 100, 3),
     "cooldown_seconds": (0, 86400, 1800),
     "max_hold_minutes": (1, 1440, 60),
     "max_consecutive_losses": (1, 10, 2),

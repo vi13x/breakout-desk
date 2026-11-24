@@ -358,7 +358,10 @@ class ClosedBarAnalysis:
                 blockers.append("already_open")
             elif len(account.positions) >= self.config.risk.max_positions:
                 blockers.append("position_limit")
-            if account.day_entries >= self.config.risk.max_entries_per_day:
+            if (
+                self.config.risk.max_entries_per_day > 0
+                and account.day_entries >= self.config.risk.max_entries_per_day
+            ):
                 blockers.append("daily_entry_limit")
             if at_ms < account.next_entry_ms:
                 blockers.append("cooldown")

@@ -196,9 +196,15 @@ class LiveExecution:
         capital = min(dec(state["start"]), self.config.risk.capital_limit)
         if available <= dec(state["peak"]) - capital * self.config.risk.max_drawdown_pct:
             raise LiveBlocked("Лимит просадки Walt достигнут")
-        if available <= dec(state["day_start"]) - capital * self.config.risk.daily_loss_pct:
+        if (
+            self.config.risk.daily_loss_pct > 0
+            and available <= dec(state["day_start"]) - capital * self.config.risk.daily_loss_pct
+        ):
             raise LiveBlocked("Дневной лимит убытка Walt достигнут")
-        if state["entries"] >= self.config.risk.max_entries_per_day:
+        if (
+            self.config.risk.max_entries_per_day > 0
+            and state["entries"] >= self.config.risk.max_entries_per_day
+        ):
             raise LiveBlocked("Дневной лимит реальных входов достигнут")
         if state.get("losses", 0) >= self.config.risk.max_consecutive_losses:
             raise LiveBlocked(
@@ -327,11 +333,16 @@ class LiveExecution:
         if stored:
             limits = json.loads(stored[0])
             basis = min(dec(limits["start"]), self.config.risk.capital_limit)
-            ceiling = min(
-                ceiling,
-                account_equity - dec(limits["day_start"]) + basis * self.config.risk.daily_loss_pct,
+            ceilings = [
                 account_equity - dec(limits["peak"]) + basis * self.config.risk.max_drawdown_pct,
-            )
+            ]
+            if self.config.risk.daily_loss_pct > 0:
+                ceilings.append(
+                    account_equity
+                    - dec(limits["day_start"])
+                    + basis * self.config.risk.daily_loss_pct
+                )
+            ceiling = min(ceiling, *ceilings)
         return {
             "capital": account_equity,  # plan_open separately caps the configured allocation.
             "risk_left": ceiling - exposure_risk,

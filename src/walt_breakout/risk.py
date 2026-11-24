@@ -35,7 +35,8 @@ def update_limits(account: Account, cfg: Config) -> str:
     if account.halted:
         return account.halted
     if (
-        equity
+        cfg.risk.daily_loss_pct > 0
+        and equity
         <= account.day_start_equity
         - min(account.day_start_equity, cfg.risk.capital_limit) * cfg.risk.daily_loss_pct
     ):
@@ -71,7 +72,7 @@ def entry_gate(
         return "position_limit"
     if now_ms < account.next_entry_ms:
         return "cooldown"
-    if account.day_entries >= cfg.risk.max_entries_per_day:
+    if cfg.risk.max_entries_per_day > 0 and account.day_entries >= cfg.risk.max_entries_per_day:
         return "daily_entry_limit"
     if not 0 <= now_ms - signal.end_ms <= cfg.feed.max_signal_age_ms:
         return "stale_signal"
@@ -115,9 +116,13 @@ def size_position(
         return None, "insufficient_net_reward_risk"
     equity = min(account.equity(), r.capital_limit)
     daily_left = (
-        account.equity()
-        - account.day_start_equity
-        + min(account.day_start_equity, r.capital_limit) * r.daily_loss_pct
+        (
+            account.equity()
+            - account.day_start_equity
+            + min(account.day_start_equity, r.capital_limit) * r.daily_loss_pct
+        )
+        if r.daily_loss_pct > 0
+        else equity
     )
     drawdown_left = (
         account.equity()
