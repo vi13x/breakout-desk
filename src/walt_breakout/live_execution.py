@@ -206,7 +206,10 @@ class LiveExecution:
             and state["entries"] >= self.config.risk.max_entries_per_day
         ):
             raise LiveBlocked("Дневной лимит реальных входов достигнут")
-        if state.get("losses", 0) >= self.config.risk.max_consecutive_losses:
+        if (
+            self.config.risk.max_consecutive_losses > 0
+            and state.get("losses", 0) >= self.config.risk.max_consecutive_losses
+        ):
             raise LiveBlocked(
                 "Достигнут лимит последовательных убыточных входов"
                 + (" / закрытий без проверенного PnL" if state.get("unverified_closes") else "")

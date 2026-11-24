@@ -26,7 +26,7 @@ INTEGER_LIMITS = {
     "max_entries_per_day": (0, 100, 3),
     "cooldown_seconds": (0, 86400, 1800),
     "max_hold_minutes": (1, 1440, 60),
-    "max_consecutive_losses": (1, 10, 2),
+    "max_consecutive_losses": (0, 10, 2),
 }
 RISK_LABELS = {
     "per_trade_pct": "Риск автоматического входа",

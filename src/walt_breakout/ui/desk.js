@@ -57,7 +57,7 @@
   ['cooldown_seconds','risk-cooldown-minutes',1800,1/60,0,1440,true],
   ['max_hold_minutes','risk-max-hold-minutes',60,1,1,1440,true],
   ['min_net_reward_risk','risk-min-net-reward-risk',1.2,1,1,5],
-  ['max_consecutive_losses','risk-max-consecutive-losses',2,1,1,10,true]
+  ['max_consecutive_losses','risk-max-consecutive-losses',2,0,0,10,true]
  ];
  function policyDescription(){const mode=$('policy-strategy').value;set('policy-strategy-description',window.StrategyPicker?.catalog().find(item=>item.id===mode)?.description||strategyDescriptions[mode]||'');}
  function renderPolicy(preferences,live){

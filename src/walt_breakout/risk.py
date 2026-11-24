@@ -41,7 +41,10 @@ def update_limits(account: Account, cfg: Config) -> str:
         - min(account.day_start_equity, cfg.risk.capital_limit) * cfg.risk.daily_loss_pct
     ):
         account.day_halted = "daily_loss_limit"
-    if account.loss_streak >= cfg.risk.max_consecutive_losses:
+    if (
+        cfg.risk.max_consecutive_losses > 0
+        and account.loss_streak >= cfg.risk.max_consecutive_losses
+    ):
         account.day_halted = account.day_halted or "consecutive_losses"
     return account.day_halted
 
