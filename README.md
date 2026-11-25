@@ -1,6 +1,9 @@
 # Breakout Desk 1.0.0rc1 — терминал и автобот Walt
 
-> Для ИИ-агентов и новых разработчиков: [`AGENTS.md`](AGENTS.md) — краткий контекст проекта.
+> Для ИИ-агентов и разработчиков: [`AGENTS.md`](AGENTS.md) — расширенный контекст,
+> [`docs/CODE_MAP.md`](docs/CODE_MAP.md) — карта всего кода,
+> [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) — API/CLI/конфиг,
+> [`docs/OPERATIONS.md`](docs/OPERATIONS.md) — состояние, сборка и восстановление.
 
 Python 3.11+, интерактивные свечи, тепловая карта, секундный сканер стратегий 1m/5m,
 LONG/SHORT, paper-счёт и отдельное исполнение через официальный Walt MCP.

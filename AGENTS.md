@@ -1,229 +1,276 @@
-# AGENTS.md — быстрый контекст проекта Breakout Desk
+# AGENTS.md — расширенный контекст проекта Breakout Desk
 
-Этот файл для ИИ-агентов и новых разработчиков: прочитайте его **первым**, чтобы не
-перечитывать 68 тыс. строк кода. Версия проекта `1.0.0rc1` (`pyproject.toml`,
-`src/walt_breakout/__init__.py`). Рабочий каталог — корень репозитория.
+Этот файл — **первый**, который должен прочитать ИИ-агент или новый разработчик. Он даёт
+полную картину без чтения ~69 тыс. строк кода. Подробный посемодульный справочник —
+[`docs/CODE_MAP.md`](docs/CODE_MAP.md), API/CLI — [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md),
+эксплуатация — [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
+
+Версия: `1.0.0rc1` (`pyproject.toml`, `src/walt_breakout/__init__.py`).
+Репозиторий: приватный `vi13x/breakout-desk`, ветка `master`.
+Рабочая директория: корень проекта. ОС пользователя: Windows.
 
 ---
 
-## 1. TL;DR
+## 1. Что это за проект
 
 Breakout Desk — десктопный терминал для paper-торговли на Hyperliquid с **опциональным**
 реальным исполнением через официальный Walt MCP и **owner-only пультом в Telegram**.
 
 Три независимых режима:
 
-1. **Paper** — виртуальный счёт, стратегии пробоя/отката/диапазона/adaptive, движок + SQLite-LEDGER.
-2. **Live (Walt)** — реальные сделки только после явного подтверждения владельца; 1× плечо, жёсткие лимиты, fail-closed при неясном ответе.
-3. **Telegram-пульт** — команды и кнопки для управления десктопом с телефона; бот стартует вместе с приложением.
+1. **Paper** — виртуальный счёт, стратегии пробоя/отката/диапазона/adaptive/extra, движок + SQLite-ledger.
+2. **Live (Walt)** — реальные сделки только после явного подтверждения владельца; плечо 1×, fail-closed при неясном ответе, жёсткие лимиты.
+3. **Telegram-пульт** — команды и HTML-карточки для управления десктопом с телефона; бот стартует вместе с приложением.
 
-**Главное пожелание пользователя сейчас:** красивое оформление **в боте**, никакой веб-версии.
-Проект «paper/research» и «bot UI» — приоритет. Не добавлять браузерные лаунчеры,
-не открывать браузер при запуске, не писать новую веб-обёртку — это уже было удалено по просьбе пользователя.
+Приложение запускается **обычным видимым окном**, без системного трея и без браузера.
 
 ---
 
-## 2. Жёсткие запреты / ограничения
+## 2. Жёсткие запреты и ограничения
 
-- ❌ **Не добавлять веб-версию/локальный браузерный пульт.** `launch_web.pyw`, `docs/LOCAL_WEB.md`, `scripts/miniapp_tunnel.ps1`, флаги `--open-browser`, `--miniapp-port` и открытие браузера в `native_app.py` удалены намеренно. Не восстанавливать.
-- ❌ **Не вставлять токен бота, ключи Walt или секреты в исходники/доки/логи.** Токен хранится только в DPAPI (`settings.json` → `token_dpapi`) и в памяти Go/TelegramControl. При отладке печатать только ID/маску.
-- ❌ **Не использовать эмодзи в `telegram_control.py`**: тест `tests/test_telegram_exchange.py::test_no_secret_or_emoji_is_exposed` требует отсутствия символов `>= 0x1F000`. Вместо них — типографика (`◆ ● ◇ ▣ ◈ ▤ ▾ ↻ ✋ ⚙`).
-- ❌ Не убирать `html_module.escape` из `_h()` при изменении карточек: данные Walt/Engine должны экранироваться перед `parse_mode=HTML`.
+- ❌ **Не добавлять веб-версию/локальный браузерный пульт.** `launch_web.pyw`, `docs/LOCAL_WEB.md`,
+  `scripts/miniapp_tunnel.ps1`, флаги `--open-browser`, `--miniapp-port` и открытие браузера
+  удалены намеренно. Не восстанавливать.
+- ❌ **Не возвращать системный трей/автозапуск в трее** (`tray.py`, `autostart.py`,
+  `--start-minimized`, RPC `set_tray_autostart`) — удалено по просьбе пользователя.
+- ❌ **Не вставлять токен бота, ключи Walt или секреты в исходники/доки/логи.** Токен хранится
+  в DPAPI (`settings.json` → `token_dpapi`), в Go/tgauth — только в памяти.
+- ❌ **Не использовать эмодзи в `telegram_control.py`**: тест требует отсутствия символов `>= 0x1F000`.
+  Использовать типографику: `◆ ● ○ ◇ ▣ ◈ ◎ ▤ ▾ ↻ ⚖ ✋ ⏳`.
+- ❌ Не убирать `html_module.escape` из `_h()` — данные Walt/Engine должны экранироваться
+  перед `parse_mode=HTML`.
 - ❌ Не включать webhook для бота: пульт работает на long polling и проверяет `getWebhookInfo`.
-- ❌ Не запускать две копии с одним каталогом данных (`ProcessLock` → `Another bot already owns this ledger`).
-- ⚠️ Репозиторий **не является git-репозиторием** — коммиты/история недоступны, изменения применяются напрямую к файлам.
+- ❌ Не запускать две копии с одним каталогом данных (`ProcessLock`).
+- ⚠️ Изменение `strategy`/`risk` меняет `Config.state_identity`; старый ledger отклоняется
+  `ValueError: Ledger schema/config mismatch`. После правок обновить identity в БД и заново
+  авторизовать исполнителя. Подробности — [OUTPUTS](docs/OPERATIONS.md).
 
 ---
 
-## 3. Структура (253 файла, 68,6 тыс. строк)
+## 3. Структура репозитория (255 файлов, 69 094 строки)
 
-| Путь | Что внутри |
-|---|---|
-| `src/walt_breakout/` | ~35 тыс. строк Python, 95 файлов. Ядро, движок, риск, адаптеры, API, Telegram, MCP. |
-| `tests/` | ~22,2 тыс. строк, 91 файл: pytest (`.py`) + node:test (`.cjs`). |
-| `config/` | Канонические TOML/JSON (`paper*.toml`, `walt_catalog.json`, `market_mappings.json`). |
-| `src/walt_breakout/resources/config/` | Зеркало `config/` для setuptools/PyInstaller. **Должно совпадать побайтово.** |
-| `network/` | Go-шлюз (`cmd/breakout-gateway`, `internal/gateway`, `internal/egress`, `internal/tgauth`) и статический Mini App (`web/miniapp`). |
-| `docs/` | ARCHITECTURE, DESKTOP, WALLET_INTEGRATION, VALIDATION, TELEGRAM_CONTROL, TESTING. |
-| `packaging/windows/` | PyInstaller spec, entrypoint, build.ps1, Inno Setup script. |
-| `scripts/` | `sync_resources.py` (синхронизация конфигов). |
-| `launch_desktop.pyw` | Стартовый лаунчер из исходников. |
-| `AGENTS.md` | Этот файл. |
+| Путь | Строк | Что внутри |
+|---|---:|---|
+| `src/walt_breakout/` | 35 042 | 66 Python-модулей ядра + UI (HTML/CSS/JS) + resources. |
+| `tests/` | 22 262 | 91 файл: pytest + node:test (`.cjs`). |
+| `config/` | 4 813 | Канонические TOML/JSON, включая снимок каталога Walt. |
+| `network/` | 3 858 | Go-шлюз, tgauth, egress, Mini App, лицензии. |
+| `docs/` | 1 248 | ARCHITECTURE, DESKTOP, WALLET_INTEGRATION, VALIDATION, TELEGRAM_CONTROL, TESTING, CODE_MAP, API_REFERENCE, OPERATIONS. |
+| корень | 961 | README, AGENTS, pyproject, launchers, requirements, Docker. |
+| `packaging/`, `.github/`, `scripts/`, `examples/`, `assets/` | 910 | Упаковка, CI/CD, sync-утилита, демо-данные. |
+
+`config/` — канонический источник; `src/walt_breakout/resources/config/` — зеркало для
+setuptools/PyInstaller. После правки запустить `python scripts/sync_resources.py`, проверить
+`--check`.
 
 ---
 
 ## 4. Архитектура и потоки
 
-### Paper-цикл
+### 4.1 Paper-цикл
 
 ```
-Hyperliquid WS/REST → feed.py (CandleBuffer, закрытые бары)
-   → engine.py (сигнал → вход → ledger)
-   → strategy.py + risk.py (гейты и сайзинг)
-   → adapters/paper.py → store.py (SQLite, WAL, synchronous=FULL, ProcessLock)
-   → UI (src/walt_breakout/ui/*) / Telegram-уведомления
+Hyperliquid WS/REST или CatalogPaperFeed
+  → feed.py / catalog_feed.py (CandleBuffer, только ЗАКРЫТЫЕ бары)
+  → engine.py / adaptive_engine.py / strategies_extra.py (сигнал)
+  → strategy.py + risk.py + analysis.py (гейты, RSI/эффективность/тренд)
+  → adapters/paper.py → store.py (SQLite, WAL, synchronous=FULL, ProcessLock)
+  → TerminalApi.get_state → UI / TelegramNotifier
 ```
 
-Ключевые модули: `engine.py`, `strategy.py`, `risk.py`, `store.py`, `models.py` (Decimal-деньги),
-`analysis.py` (диагностика по закрытым барам без сети), `runtime.py` (async-цикл).
+- `engine.py::Engine.on_signal`.emit signal-событие с `setup_blockers`, `filters_enabled`, `source_ready`.
+- `risk.py::size_position` — Decimal-сайзинг, лимиты, резерв, комиссии, проскальзывание.
+- `store.py::Store` — транзакции, identity ledger, event log, блокировка процесса.
+- `runtime.py::run_bot` — async-цикл CLI/headless, health-файл.
 
-### Live (Walt MCP)
-
-```
-signal → live_execution.py::prepare_open → live_planning.py::plan_open (чистый сайзинг)
-   → одноразовое подтверждение (nonce/TTL) → walt_mcp.py (OAuth PKCE + MCP 2.3)
-   → execute → сверка позиций; при неясном ответе — fail-closed
-```
-
-- `live_execution.py` — самый критичный файл (~1900 строк); `plan_open` вынесен в `live_planning.py`.
-- `protection_math.py`, `position_loop.py`, `position_policy.py` — защита и фоновые проверки.
-- `walt_mcp.py` — OAuth (`perps.readonly`, `perps.trade`), токены в DPAPI/keyring.
-- Идемпотентность по `signal_key`/nonce, плечо 1×, резерв 0.5, лимиты риска.
-
-### Telegram-пульт
+### 4.2 Live (Walt MCP)
 
 ```
-DesktopController/TerminalApi
-   └─ TelegramControl (telegram_control.py, owner-only, long polling)
-        ├─ inline-клавиатура _menu() / команды
-        └─ HTML-карточки (_send_html + _h)
-   ↓ через Go egress → Telegram Bot API
+signal event → live_execution.py::LiveExecution.on_signal (только blockers=[] и filters=true)
+  → live_planning.py::plan_open (чистый сайзинг, slippage, min_size, лимиты)
+  → prepare_open → pending (nonce/TTL) → execute → Walt MCP → сверка позиций
 ```
 
-- `TelegramControl.__init__` читает `telegram-control.json` (`enabled`, `owner_id`, `offset`).
-- Токен **не** сохраняется в этом файле; он в DPAPI (`DesktopController.load_settings()`).
-- Автозапуск: `native_app.py` → `TerminalApi._start_market()` → если `settings["token"]` и
-  `remote.snapshot()["enabled"]` → `TelegramControl.enable(token, owner_id)`.
-- Бот регистрирует `setMyCommands`, при наличии публичного origin ставит `setChatMenuButton`.
--`/start`, `/menu`, `/status` → `_status()` + HTML-карточка + `_menu()`.
-- `/app` без публичного HTTPS объясняет, что нужен `--miniapp-origin`.
+- `walt_mcp.py` — OAuth PKCE S256, state, localhost callback, vault в DPAPI/keyring, scopes
+  `perps.readonly`, `perps.trade`.
+- `live_execution.py` (~1958 строк) — критический файл: монитор, синхронизация счёта, recovery,
+  position loop, автоматические входы и выходы, early exit.
+- `protection_math.py` — конвертация PnL в % от маржи, SL/TP intent.
+- `position_policy.py` / `executor_state.py` — привязка политики к открытой позиции и
+  долгосрочное разрешение исполнителя.
+- При неясном ответе — **fail-closed** `_has_uncertain()`, `reconcile_uncertain()`.
+- Ранний выход: `_refresh_readback` читает `perps_latest_rate` в `self._marks`;
+  `_inspect_position` после 60 сек закрывает позицию при возврате цены к entry
+  (`long ≤ ref×0.998`, `short ≥ ref×1.002`), причина `thesis_invalidated`.
 
-### Go-шлюз и Mini App (код есть, без веб-лаунче!)
+### 4.3 Telegram-пульт
 
-- `go_server.py`: `GoApiServer` = приватный `ApiServer` (Starlette, loopback) + `GoRuntime` (дочерний бинарник).
-- `go_transport.py`: приватный stdin/loopback-канал, capability-токены, **без fallback на второй внешний запрос из Python**.
-- `network/internal/gateway/gateway.go`: `/miniapp/*` (стати embed), `/mini/v1/session`, `/mini/v1/rpc/*`, `/mini/v1/events`, приватный `/control/telegram`. Go слушает только `127.0.0.1`; внешний TLS — задача reverse proxy.
-- `network/internal/tgauth`: проверка `initData` (HMAC `WebAppData`), только owner, сессии 6 ч в памяти, одноразовые nonce.
-- `api_server.py`: `MINI_METHODS` (26 имён) — whitelist для Mini App; `LOCAL_ONLY` недоступны remotely.
-- Mini App **не включён по умолчанию**: нужен `--miniapp-origin https://...`. Диалог про «Условия использования» — нативный UI Telegram, не код проекта.
+```
+DesktopController / TerminalApi
+  └─ TelegramControl (owner-only, long polling, HTML-карточки)
+       ↓ Go egress → Telegram Bot API
+```
+
+- `_menu()` — inline-клавиатура; `_send_html()` + `_h()` — HTML-карточки; `_button()` —
+  одноразовые callback-алиасы с привязкой к политике.
+- `/run` или кнопка «Автостарт Walt» → `autobot_preview` → `start_autobot` (one-click).
+- `setMyCommands`, `setChatMenuButton` — регистрация команд и кнопки меню.
+- Owner ID: `1068362930`; только личный чат, свежесть 120 с, `from.id == chat.id == owner`.
+- Токен бота публиковался в чате — рекомендован `/revoke` у BotFather и ввод нового в UI.
+
+### 4.4 Go-шлюз и сеть
+
+- `go_server.py::GoApiServer` = приватный `ApiServer` (Starlette, loopback) + `GoRuntime`.
+- `go_transport.py` — приватный stdin/loopback-канал, capability-токены, без fallback на
+  второй внешний запрос из Python.
+- `network/internal/gateway/gateway.go` — frontend/egress/miniapp/session/rpc/events,
+  whitelist `miniMethods`, проверка `Host`/`Origin`.
+- `network/internal/tgauth` — проверка `initData` (HMAC `WebAppData`), owner-only, сессии 6 ч.
+- Mini App-код в `network/web/miniapp/` остаётся в репозитории, но не включён без публичного HTTPS.
+
+### 4.5 Desktop UI
+
+- `native_app.py::NativeApplication` — webview-окно, loopback-сервер, миграции, pairing.
+- `terminal.py::TerminalApi` — RPC-фасад (1565 строк), все действия UI.
+- `ui/*.js|css|html` — vanilla JS: app, desk, exchange, product_ui, strategy picker,
+  decision league, research workbench, heatmap, analysis.
+- `product_ui.js::quickStart()` — one-click автозапуск Walt с проверками.
 
 ---
 
-## 5. Оформление бота (последняя задача пользователя)
+## 5. Модули по подсистемам
 
-Файл `src/walt_breakout/telegram_control.py`:
+Полный посемодульный список со всеми классами и функциями — `docs/CODE_MAP.md`. Кратко:
 
-- `_h(value)` = `html.escape(str(value), quote=False)`;
-- `_send_html(markup, keyboard=None)` шлёт `parse_mode: "HTML"`, `protect_content: True`, маскирует токен как `&lt;скрыто&gt;`, обрезает до 3900 символов;
-- HTML-карточки: `_status()` (для `/menu`, `/status`), `/account`, `/autobot`, `/risk`, `/help`, стартовое сообщение;
-- символы вместо эмодзи: `◆ ● ○ ◇ ▣ ◍ ◈ ◎ ▤ ▾ ⚖ ↻ ⏳ ✋ ⚙`;
-- кнопки остаются с **прежними подписями** — на них есть тесты (например, «Автобот», «Подтвердить Paper», «Пополнить в Walt», «Открыть терминал»). Не переименовывать без обновления тестов.
-- Проверка: `tests/test_telegram_control.py::test_status_card_is_html_and_escapes_backend_values`.
-
----
-
-## 6. Конфиги, состояние, сборка
-
-**Конфиги:** канонический источник — `config/`. Копия в `src/walt_breakout/resources/config/` создаётся `python scripts/sync_resources.py`. Проверка паритета — `python scripts/sync_resources.py --check` и `tests/test_resource_config_parity.py`.
-
-**Состояние пользователя (Windows):** `%LOCALAPPDATA%\BreakoutDesk\state` — `settings.json` (DPAPI), `telegram-control.json`, `*sqlite3`, логи. Установленное приложение: `C:\Users\Vladislav\Desktop\BreakoutDesk\BreakoutDesk.exe`.
-
-**Сборка (Windows):**
-```powershell
-python -m pip install -e .[dev]
-python -m pip install -e .[desktop]
-python -m pip install pyinstaller        # уже установлен 6.22.3
-powershell -ExecutionPolicy Bypass -File network\build.ps1        # Go 1.27.4, манифест в network/bin
-powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1   # PyInstaller → dist/windows/BreakoutDesk
-```
-Inno Setup (`ISCC.exe`) **не установлен**, поэтому `.exe`-инсталлятор не собирается:
-результат — папка `dist/windows/BreakoutDesk`. Её копируют в `C:\Users\Vladislav\Desktop\BreakoutDesk`.
-
-### Ежедневные команды
-
-```powershell
-python -m ruff check .
-python -m ruff format --check .
-python -m mypy                      # 8 критических модулей, platform=linux
-python -m bandit -c pyproject.toml -r src -ll -q
-python scripts/sync_resources.py --check
-python -m pytest -q --basetemp=.pytest-tmp        # 1753 passed
-node --test tests/*.cjs                          # 200 passed (Node 22)
-go test ./...                                    # из network/
-```
-
-Node в системе отсутствует; для локальной проверки использовался портативный Node 22 во временном каталоге. CI (` .github/workflows/tests.yml`) запускает Python 3.11–3.13 × Ubuntu/Windows, отдельные job Go (`vet`, `test`, `-race`) и UI (`node --test`).
-
----
-
-## 7. Известные грабли
-
-1. **Windows `%TEMP%`**: без `--basetemp` pytest может упасть `PermissionError` при очистке `pytest-of-<user>`. Всегда `--basetemp=.pytest-tmp`.
-2. **PowerShell 5.1 читает `.ps1` как ANSI**: новые `.ps1` с кириллицей сохранять в **UTF-8 с BOM**, иначе `Parser` ругается на `?`.
-3. **Go build output**: из каталога `network/` писать `-o bin/breakout-gateway.exe`; `-o network/bin/...` создаёт лишний вложенный `network/network`.
-4. **Конфиг-зеркало**: после правки `config/*.toml|json` обязателен `scripts/sync_resources.py`, иначе падает тест паритета.
-5. **`pytest` считает 1753 теста** — если цифра другая, значит что-то добавлено/удалено; сверить с `docs/VALIDATION.md`.
-6. **Дублирование версий**: README/docs должны говорить `1.0.0rc1`; в архивном разделе `docs/VALIDATION.md` историческое «0.5» допустимо.
-7. **HTML-карточки**: любая новая динамическая подстановка в `_send_html` обязана проходить через `_h()`.
-8. **Смена `strategy`/`risk` меняет `Config.state_identity`** — старый `pro.sqlite3` начинает
-   отклоняться с `ValueError: Ledger schema/config mismatch`, paper-воркер падает и автобот
-   отключается. После таких правок обновите identity в БД текущим `DesktopController._config('pro').state_identity`
-   (баланс и позиции сохраняются) и заново подтвердите авторизацию исполнителя.
-9. **Секреты в чате**: бот-токен ранее был опубликован пользователем в диалоге; рекомендовано `/revoke` у BotFather и повторный ввод в UI. Не хранить его в новых файлах.
-
----
-
-## 8. Что делали последнее (и что НЕ переделывать)
-
-- Внедрено оформление бота через `parse_mode=HTML` + экранирование; эмодзи запрещены тестом.
-- Бот запускается автоматически вместе с десктопом (DPAPI + `telegram-control.json`).
-- Удалены по требованию пользователя: локальная веб-версия, автозапуск браузера, Mini App-доки и туннель.
-- Пересобрано и установлено приложение в `C:\Users\Vladislav\Desktop\BreakoutDesk`; smoke-тест запуска проходит.
-- Добавлена выделенная кнопка «Автостарт Walt» в шапке окна: один клик выполняет
-  `autobot_preview` → `start_autobot` без отдельного модального подтверждения (проверки
-  политики и готовности Walt сохранены). Код — `ui/product_ui.js::quickStart`,
-  биндинг — `ui/app.js`, стиль — `.desk-quick-start` в `ui/styles.css`.
-- Увеличен целевой R strategy: `reward_risk` 2.5 → 8, добавлен фильтр `min_target_distance_pct = 0.02` (сигналы с TP ближе 2% не создаются). Код — `config.py`, `strategy.py::evaluate`, `strategy_catalog.py`, `config/paper.toml`.
-- Системный трей и автозапуск в трее удалены по просьбе пользователя: приложение запускается
-  нормально видимым окном, без иконки в трее. Не восстанавливать.
-- Минимальная сумма автоматической позиции Walt — `min_position_quote` (`RiskConfig`,
-  `live_planning.plan_open`); ручная явно заданная сумма остаётся приоритетной.
-- Профиль `high` после пополнения счёта: `capital_limit = 10`, `max_notional_pct = 0.7`,
-  `min_position_quote = 6` (~7 USDT на сделку). `min_position_quote` — поле политики риска
-  (`risk_profiles.py`), хранится в `trading-preferences.json`.
-- Ранний выход по invalidate тезиса: `_refresh_readback` читает `perps_latest_rate` и кладёт
-  цены в `self._marks` → `_inspection_context` → `_inspect_position`. Если после 60 сек
-  цена вернулась к уровню входа (long ≤ reference×0.998 / short ≥ ×1.002), позиция ставится
-  в очередь закрытия с причиной `thesis_invalidated` — не ждём жёсткого SL. Событие
-  `live_exit_queued` уходит в журнал/уведомления.
-- Риск-профили умножены на 5 в пользовательских настройках: low 2,5%, medium 5%, high 10%
-  (`per_trade_pct`; `manual_per_trade_pct` 2,5/5/15%, `total_risk_pct` 5/10/20%). В коде
-  увеличены только верхи допустимых диапазонов (`risk_profiles.DECIMAL_LIMITS`), дефолты для
-  новых установок остались консервативными.
-- Дневные ограничения сняты для всех профилей: `daily_loss_pct = 0`, `max_entries_per_day = 0`.
-  Ноль означает «без лимита» — проверки в `risk.py`, `analysis.py`, `live_execution.py` явно
-  пропускаются при нуле; поля в UI допускают 0.
-- Лимит последовательных убытков снят: `max_consecutive_losses = 0` для всех профилей,
-  проверки в `risk.py`/`live_execution.py` пропускаются при нуле. Счётчики `losses` в БД
-  остаются, но больше не блокируют входы.
-- Каталог Walt: `price_slippage` снижен 0.01 → 0.003 в 128 контрактах; mirrors синхронизированы.
-  Профили: `capital_limit = 10` (фактический баланс), `max_notional_pct = 0.7`, у high
-  `min_position_quote = 6`. Проверка на исторических сигналах: 40 из 42 проходят sizing.
-- **Не предлагать снова веб/Mini App/браузер**, пока пользователь явно не попросит обратно.
-
----
-
-## 9. Карта файлов для быстрого старта
-
-| Задача | Файл(ы) |
+| Подсистема | Модули |
 |---|---|
-| Изменить текст/кнопки бота | `src/walt_breakout/telegram_control.py`, тесты `tests/test_telegram_*.py` |
-| Изменить риск/сайзинг live | `live_planning.py`, `live_execution.py`, `protection_math.py` |
-| Изменить структуру счёта/paper | `engine.py`, `store.py`, `models.py`, `adapters/paper.py` |
-| Изменить стратегии | `strategy.py`, `strategy_catalog.py`, `analysis.py` |
-| Изменить UI окна | `src/walt_breakout/ui/*.js|css|html`, `desktop_core.py`, `native_app.py` |
-| Сеть/Mini App/авторизация | `network/internal/gateway/gateway.go`, `network/internal/tgauth/*`, `go_transport.py`, `api_server.py` |
-| Сборка/упаковка | `network/build.ps1`, `packaging/windows/*` |
-| Тесты/CI | `tests/`, `.github/workflows/tests.yml`, `pyproject.toml` |
+| Ядро paper | `models`, `config`, `strategy`, `adaptive_engine`, `strategies_extra`, `strategy_catalog`, `analysis`, `risk`, `engine`, `store`, `runtime`, `adapters/*` |
+| Live Walt | `live_execution`, `live_planning`, `protection_math`, `position_loop`, `position_policy`, `executor_state`, `walt_mcp`, `exchange_service`, `manual_execution`, `manual_ideas` |
+| Сеть | `go_server`, `go_transport`, `http`, `peer_transport`, `network/*` |
+| Telegram | `telegram_control`, `notify`, `remote` |
+| API/UI | `api_server`, `api_security`, `native_app`, `terminal`, `desktop_core`, `desktop_gui`, `ui/*` |
+| Исследования | `analytics`, `research_lab`, `research_services`, `workbench`, `paper_league`, `portfolio_insights`, `price_alerts`, `trade_journal`, `workspace`, `simulation`, `replay` |
+| Хранение/безопасность | `app_paths`, `secret_store`, `trading_settings`, `strategy_preferences`, `risk_profiles`, `wallet_settings`, `catalog` |
+| Утилиты | `cli`, `logging_setup`, `service_unavailable`, `approval_demo` |
 
-Если нужно что-то изменить — правим минимально, гоняем `ruff + pytest`, при изменении собранного приложения — пересобираем `packaging/windows/build.ps1` и копируем папку в Desktop.
+---
+
+## 6. Ключевые типы и данные
+
+- `models.py`: `Candle`, `Quote`, `Signal` (Decimal), `Position`, `Account`, `MarketRules`, `dec()`, `jsonable()`.
+- `config.py`: `Config` + `StrategyConfig`, `AdvancedConfig`, `RiskConfig`, `FeedConfig`, `ExternalConfig`.
+  `state_identity` — хеш конфигурации для проверки ledger.
+- `live_planning.py::LiveBlocked` — единственный тип ошибки сайзинга.
+- `api_server.py`: `METHODS`, `READ_ONLY`, `LOCAL_ONLY`, `MINI_METHODS`, `CommandRegistry`, `SessionGate`.
+- `executor_state.py`: `authorization` (policy fingerprint + grant + HMAC) в `executor-policy.json`.
+
+---
+
+## 7. Текущие пользовательские настройки (важно!)
+
+Хранятся в `%LOCALAPPDATA%\BreakoutDesk\state\`:
+
+- `settings.json` — DPAPI-токен Telegram, `remember_token`, `chat_id`, profile.
+- `telegram-control.json` — `enabled`, `owner_id`, `offset`.
+- `trading-preferences.json` (revision 7+):
+  - `capital_limit = 10` (фактический баланс Walt ~10,77);
+  - profiles: low 2,5%, medium 5%, high 10% (`per_trade_pct`);
+  - `manual_per_trade_pct` 2,5/5/15%; `total_risk_pct` 5/10/20%;
+  - `max_notional_pct = 0.7` (~7 USDT на позицию); `min_position_quote = 6` у high;
+  - `daily_loss_pct = 0`, `max_entries_per_day = 0`, `max_consecutive_losses = 0` (всё «без лимита»);
+  - `cooldown_seconds = 1800` (пауза 30 мин между входами ещё активна).
+- `config/walt_catalog.json` — `price_slippage` снижен с 0,01 до 0,003 в 128 контрактах.
+- `executor-policy.json` — authorization переподписывается после каждой смены политики.
+
+Проверка на исторических сигналах после этих настроек: **40 из 42** проходят sizing.
+
+---
+
+## 8. CLI, RPC, env
+
+Подробности — `docs/API_REFERENCE.md`. Кратко:
+
+- `walt-breakout` (CLI paper), `walt-breakout-remote`, `walt-breakout-server`,
+  `walt-breakout-desktop`, `walt-breakout-migrate`.
+- `launch_desktop.pyw` — запуск из исходников; установленное приложение —
+  `C:\Users\Vladislav\Desktop\BreakoutDesk\BreakoutDesk.exe`.
+- Env: `BREAKOUT_DATA_DIR`, `BREAKOUT_GATEWAY_BIN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`,
+  `PYTHONUTF8=1` в CI.
+- API: `/launch/{token}`, `/api/v1/session|state|rpc/{method}|pair|controllers|events`,
+  `/internal/go/rpc/{method}`, Mini App `/mini/v1/*`.
+
+---
+
+## 9. Сборка, CI/CD, деплой
+
+```powershell
+python -m pip install -e ".[dev,desktop]"
+python -m pip install pyinstaller
+powershell -ExecutionPolicy Bypass -File network\build.ps1
+powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1
+```
+
+- Результат: `dist/windows/BreakoutDesk` → копируется в Desktop-папку.
+- Inno Setup на машине отсутствует → инсталлятор не собирается (exit 2 у build.ps1 — норма).
+- CI `.github/workflows/tests.yml`: Python 3.11–3.13 × Ubuntu/Windows, ruff, format,
+  mypy, bandit, parity, pytest, CLI validate; job `go` (vet/test/-race); job `ui` (node --test).
+  **Последний прогон зелёный** (`aa772c4`, run `45658772097`).
+- CD `.github/workflows/build.yml`: сборка Windows-артефакта, upload-artifact, release по тегу `v*`.
+- Dependabot: pip/gomod/github-actions.
+
+---
+
+## 10. Тесты
+
+- `python -m pytest -q --basetemp=.pytest-tmp` — 1760 тестов.
+- `node --test tests/*.cjs` — 200 тестов (портативный Node 22 во временном каталоге).
+- `go test ./...` из `network/`.
+- ruff check/format, mypy (8 модулей), bandit `-ll`.
+- Без `--basetemp` на Windows возможен `PermissionError` в `%TEMP%\pytest-of-<user>`.
+
+---
+
+## 11. Известные грабли
+
+1. `%TEMP%` и pytest → всегда `--basetemp=.pytest-tmp`.
+2. PowerShell 5.1 читает `.ps1` как ANSI → сохранять UTF-8 с BOM.
+3. Go build: из `network/` писать `-o bin/...`, не `-o network/bin/...` (иначе вложенный каталог).
+4. Конфиг-зеркало — `scripts/sync_resources.py`.
+5. Смена strategy/risk → обновить `state_identity` в БД `pro.sqlite3` и переподписать executor.
+6. HTML-карточки: любая динамическая вставка только через `_h()`.
+7. Бот-токен был в чате → `/revoke`, новый ввести в UI.
+8. Тайминги в CI: допуски расширены (`test_position_loop`, `test_telegram_startup`).
+9. На Windows тесты читают UTF-8 → `PYTHONUTF8=1` в workflow.
+10. DPAPI-тесты подменяют `_use_dpapi()`, не `os.name` (иначе lxml/pathlib ломается на Linux).
+
+---
+
+## 12. История последних изменений
+
+- Увеличен `reward_risk` 2,5 → 8, добавлен `min_target_distance_pct = 0.02`.
+- Внедрено оформление бота через HTML + экранирование; эмодзи запрещены.
+- Кнопка «Автостарт Walt» в шапке — one-click preview → start.
+- Добавлен early exit по `thesis_invalidated`, событие `live_exit_queued`.
+- Риск-профили ×5; дневные/последовательные лимиты отключены (0 = без лимита).
+- Каталог slippage 0,01 → 0,003; capital 10, notional 0,7, min pos 6.
+- Трей и браузер удалены; приложение запускается нормальным окном.
+- CI починен и зелёный.
+
+---
+
+## 13. Куда идти
+
+| Задача | Файл / документ |
+|---|---|
+| Понять любой модуль | `docs/CODE_MAP.md` |
+| RPC/CLI/конфиг | `docs/API_REFERENCE.md` |
+| Состояние/деплой/проблемы | `docs/OPERATIONS.md` |
+| Текст/кнопки бота | `telegram_control.py`, `tests/test_telegram_*.py` |
+| Сайзинг/риск | `live_planning.py`, `risk.py`, `trading_settings.py` |
+| Paper-движок | `engine.py`, `store.py`, `strategy.py` |
+| UI окна | `ui/*.js|css|html`, `terminal.py`, `native_app.py` |
+| Сеть | `network/internal/*`, `go_transport.py`, `api_server.py` |
+| Сборка | `network/build.ps1`, `packaging/windows/*` |
+
+Правило: правим минимально → гоняем `ruff + pytest` → при изменении собранного приложения
+пересобираем и копируем в Desktop → запушить в `vi13x/breakout-desk`.
