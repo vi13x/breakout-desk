@@ -75,7 +75,7 @@ def test_validation_is_local_and_does_not_save_or_cache_credentials(store, monke
 
 
 def test_dpapi_roundtrip_and_corruption_fail_closed(store, monkeypatch):
-    monkeypatch.setattr("walt_breakout.wallet_settings.os.name", "nt")
+    monkeypatch.setattr("walt_breakout.wallet_settings._use_dpapi", lambda: True)
     monkeypatch.setattr("walt_breakout.wallet_settings.secure_storage_supported", lambda: True)
 
     # A deterministic reversible stand-in proves data flow, not OS cryptography.
@@ -96,7 +96,7 @@ def test_dpapi_roundtrip_and_corruption_fail_closed(store, monkeypatch):
 
 
 def test_failed_encryption_never_writes_plaintext_or_changes_session(store, monkeypatch):
-    monkeypatch.setattr("walt_breakout.wallet_settings.os.name", "nt")
+    monkeypatch.setattr("walt_breakout.wallet_settings._use_dpapi", lambda: True)
     monkeypatch.setattr("walt_breakout.wallet_settings.secure_storage_supported", lambda: True)
 
     def fail(*args, **kwargs):
@@ -184,7 +184,7 @@ def test_plaintext_credentials_in_disk_file_ignored(store):
 
 
 def test_wrong_dpapi_payload_shape_cannot_smuggle_public_credentials(store, monkeypatch):
-    monkeypatch.setattr("walt_breakout.wallet_settings.os.name", "nt")
+    monkeypatch.setattr("walt_breakout.wallet_settings._use_dpapi", lambda: True)
     monkeypatch.setattr("walt_breakout.wallet_settings.secure_storage_supported", lambda: True)
     monkeypatch.setattr("walt_breakout.wallet_settings._dpapi", lambda *a, **k: b'"unexpected"')
     store.path.write_text(

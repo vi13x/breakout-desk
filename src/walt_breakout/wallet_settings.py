@@ -25,6 +25,11 @@ def secure_storage_supported() -> bool:
     return bool(default_backend().available)
 
 
+def _use_dpapi() -> bool:
+    """Is the Windows DPAPI branch active (as opposed to a portable secret store)?"""
+    return os.name == "nt"
+
+
 def _credential(value) -> str:
     if not isinstance(value, str) or len(value) > 8192 or any(ord(c) < 32 for c in value):
         raise ValueError("Ключ должен быть строкой без управляющих символов")
@@ -137,7 +142,7 @@ class WalletSettingsStore:
             "api_secret_saved": bool(credentials["api_secret"]),
             "remember_secrets": persisted,
             "secret_storage_supported": secure_storage_supported(),
-            "secret_storage": ("dpapi" if os.name == "nt" else self._secret_store.backend.name)
+            "secret_storage": ("dpapi" if _use_dpapi() else self._secret_store.backend.name)
             if persisted
             else "session"
             if present
@@ -169,7 +174,7 @@ class WalletSettingsStore:
             settings, credentials, remember = self._values(values)
             persisted = remember and secure_storage_supported() and any(credentials.values())
             raw = {"version": 1, **settings, "remember_secrets": bool(persisted)}
-            if persisted and os.name == "nt":
+            if persisted and _use_dpapi():
                 try:
                     encrypted = _dpapi(json.dumps(credentials).encode("utf-8"))
                 except Exception:
@@ -201,7 +206,7 @@ class WalletSettingsStore:
                 try:
                     if raw.get("credentials_ref") == "wallet-secrets.json":
                         decrypted = self._secret_store.load()
-                    elif os.name == "nt":
+                    elif _use_dpapi():
                         encrypted = base64.b64decode(
                             raw.get("credentials_dpapi", ""), validate=True
                         )
