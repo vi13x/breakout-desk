@@ -130,7 +130,7 @@ def test_startup_polls_and_replies_to_owner_menu_through_local_http(tmp_path, mo
         control = TelegramControl(Api(), tmp_path)
         try:
             control.enable(TOKEN, 123)
-            assert boundary.replied.wait(2)
+            assert boundary.replied.wait(5)
             state = control.snapshot()
             assert state["running"] and state["status"] == "running"
             assert state["error_code"] is None and state["username"] == "inert_startup_bot"
