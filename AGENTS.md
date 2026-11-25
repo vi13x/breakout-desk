@@ -184,13 +184,13 @@ Node в системе отсутствует; для локальной про�
   политики и готовности Walt сохранены). Код — `ui/product_ui.js::quickStart`,
   биндинг — `ui/app.js`, стиль — `.desk-quick-start` в `ui/styles.css`.
 - Увеличен целевой R strategy: `reward_risk` 2.5 → 8, добавлен фильтр `min_target_distance_pct = 0.02` (сигналы с TP ближе 2% не создаются). Код — `config.py`, `strategy.py::evaluate`, `strategy_catalog.py`, `config/paper.toml`.
-- Добавлены системный трей (`tray.py`, pystray+Pillow), сворачивание по X/minimize в трей и автозапуск с ноутбука (`autostart.py`, галка в настройках, RPC `set_tray_autostart`, флаг `--start-minimized`).
+- Системный трей и автозапуск в трее удалены по просьбе пользователя: приложение запускается
+  нормально видимым окном, без иконки в трее. Не восстанавливать.
 - Минимальная сумма автоматической позиции Walt — `min_position_quote` (`RiskConfig`,
   `live_planning.plan_open`); ручная явно заданная сумма остаётся приоритетной.
-- Профиль `high` после пополнения счёта: `capital_limit = 15`, `max_notional_pct = 0.5`,
-  `min_position_quote = 6` (≈7,5 USDT на сделку). `min_position_quote` теперь поле политики
-  риска (`risk_profiles.py`), хранится в `trading-preferences.json`, миграция v3 заполняет
-  старые файлы значением 1.2.
+- Профиль `high` после пополнения счёта: `capital_limit = 10`, `max_notional_pct = 0.7`,
+  `min_position_quote = 6` (~7 USDT на сделку). `min_position_quote` — поле политики риска
+  (`risk_profiles.py`), хранится в `trading-preferences.json`.
 - Ранний выход по invalidate тезиса: `_refresh_readback` читает `perps_latest_rate` и кладёт
   цены в `self._marks` → `_inspection_context` → `_inspect_position`. Если после 60 сек
   цена вернулась к уровню входа (long ≤ reference×0.998 / short ≥ ×1.002), позиция ставится

@@ -18,8 +18,10 @@ dev = [
     "build==1.2.2.post1",
     "mypy==1.19.1",
     "bandit==1.9.4",
+    "httpx2==2.16.2",
+    "cryptography==50.0.2",
 ]
-desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2", "pystray==0.19.5", "pillow==13.0.0"]
+desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
 live = ["mcp==2.3.0", "cryptography==50.0.2"]
 server = ["mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
 
