@@ -6,3 +6,4 @@ mypy==1.19.1
 bandit==1.9.4
 httpx2==2.16.2
 cryptography==50.0.2
+jsonschema==4.26.0

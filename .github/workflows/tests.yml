@@ -28,7 +28,7 @@ jobs:
           else
             go build -trimpath -buildvcs=false -o bin/breakout-gateway ./cmd/breakout-gateway
           fi
-      - run: python -m pip install -e .[dev]
+      - run: python -m pip install -e ".[dev,desktop]"
       - run: ruff check .
       - run: ruff format --check .
       - run: python scripts/sync_resources.py --check
