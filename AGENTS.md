@@ -6,7 +6,7 @@
 эксплуатация — [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 Версия: `1.0.0rc1` (`pyproject.toml`, `src/walt_breakout/__init__.py`).
-Репозиторий: приватный `vi13x/breakout-desk`, ветка `master`.
+Репозиторий: публичный `https://github.com/vi13x/breakout-desk`, ветка `master`.
 Рабочая директория: корень проекта. ОС пользователя: Windows.
 
 ---
