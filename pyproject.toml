@@ -8,7 +8,7 @@ version = "1.0.0rc1"
 description = "Breakout Desk: market terminal, paper strategy and opt-in Walt MCP execution"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["websockets==15.0.1"]
+dependencies = ["websockets==17.4"]
 license = "MIT"
 
 [project.optional-dependencies]
