@@ -22,9 +22,9 @@ dev = [
     "cryptography==50.0.2",
     "jsonschema==4.26.0",
 ]
-desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
+desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.55.0", "cryptography==50.0.2"]
 live = ["mcp==2.3.0", "cryptography==50.0.2"]
-server = ["mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
+server = ["mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.55.0", "cryptography==50.0.2"]
 
 [project.scripts]
 walt-breakout = "walt_breakout.cli:main"
