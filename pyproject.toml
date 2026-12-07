@@ -19,12 +19,12 @@ dev = [
     "mypy==1.19.1",
     "bandit==1.9.4",
     "httpx2==2.16.2",
-    "cryptography==50.0.2",
+    "cryptography==51.0.1",
     "jsonschema==4.26.0",
 ]
-desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
-live = ["mcp==2.3.0", "cryptography==50.0.2"]
-server = ["mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==50.0.2"]
+desktop = ["pywebview==6.2.1", "mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==51.0.1"]
+live = ["mcp==2.3.0", "cryptography==51.0.1"]
+server = ["mcp==2.3.0", "starlette==1.10.0", "uvicorn==0.54.0", "cryptography==51.0.1"]
 
 [project.scripts]
 walt-breakout = "walt_breakout.cli:main"

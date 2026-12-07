@@ -2,4 +2,4 @@
 mcp==2.3.0
 starlette==1.10.0
 uvicorn==0.54.0
-cryptography==50.0.2
+cryptography==51.0.1
