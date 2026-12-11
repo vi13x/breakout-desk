@@ -854,10 +854,12 @@ class WaltMcpService:
             raise WaltConnectionError(
                 "Ответ Walt не получен за отведённое время; состояние операции требует сверки"
             ) from None
-        except Exception:
+        except Exception as error:
             future.cancel()
+            self._rpc_result(started, error=error, code="rpc_failed")
             raise WaltConnectionError(
-                "Запрос Walt не завершён. Для операции записи требуется проверка состояния."
+                f"Запрос Walt не завершён ({type(error).__name__}: {str(error)[:200]}). "
+                "Для операции записи требуется проверка состояния."
             ) from None
 
     def disconnect(self):

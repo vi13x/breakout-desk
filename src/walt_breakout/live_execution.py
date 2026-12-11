@@ -702,7 +702,14 @@ class LiveExecution:
 
     def _read(self, name, arguments=None):
         reader = getattr(self.client, "read", None)
-        return reader(name, arguments) if reader else self.client.call(name, arguments)
+        read = reader or self.client.call
+        for attempt in range(2):
+            try:
+                return read(name, arguments) if reader else read(name, arguments or {})
+            except (WaltConnectionError, OSError, RuntimeError):
+                if attempt:
+                    raise
+                time.sleep(0.3)
 
     def _db(self):
         return sqlite3.connect(self.path, timeout=5)

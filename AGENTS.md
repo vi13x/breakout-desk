@@ -257,6 +257,8 @@ powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1
 - CI починен и зелёный.
 - Сигнал больше не теряется при кратковременной несвежести снимка Walt: `_auto_thread` ждёт
   до 15 сек; пропуски и выходы приходят в Telegram как `live_signal_skipped`/`live_exit_queued`.
+- Транзиентный сбой чтения Walt больше не роняет сигнал: `live_execution._read` повторяет
+  read-only запрос один раз, а `WaltConnectionError` теперь содержит класс и текст ошибки.
 
 ---
 
