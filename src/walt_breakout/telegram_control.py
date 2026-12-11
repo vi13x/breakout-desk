@@ -1679,6 +1679,8 @@ class TelegramControl:
         if self.snapshot()["running"] and event.get("type") in {
             "live_submitted",
             "live_halt",
+            "live_signal_skipped",
+            "live_exit_queued",
             "paper_open",
             "paper_close",
             "risk_halt",
@@ -1717,6 +1719,12 @@ class TelegramControl:
                     + f"\nЧистый результат: {event.get('net_pnl', event.get('pnl', '—'))}"
                 )
             return text + f"\nSL: {event.get('stop', '—')} · TP: {event.get('target', '—')}"
+        if kind in {"live_signal_skipped", "live_exit_queued"}:
+            return (
+                ("Walt · сигнал пропущен" if kind == "live_signal_skipped" else "Walt · выход")
+                + f"\nИнструмент: {event.get('symbol', '—')}"
+                + f"\nПричина: {event.get('reason', '—')}"
+            )
         return (
             ("Сканер" if kind == "risk_halt" else "Walt")
             + " · "

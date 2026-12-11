@@ -645,6 +645,15 @@ class LiveExecution:
                             <= self.config.feed.max_signal_age_ms
                         ):
                             raise LiveBlocked("Сигнал устарел")
+                        # A transient stale/disconnected Walt snapshot used to drop a
+                        # perfectly valid signal. Wait briefly while it is still fresh.
+                        deadline = int(signal["end_ms"]) + self.config.feed.max_signal_age_ms
+                        while (
+                            self._sync_snapshot().get("new_entries_paused")
+                            and millis() < deadline - 1000
+                            and not self._stop.is_set()
+                        ):
+                            self._stop.wait(0.2)
                         preview = self.prepare_open(
                             signal["symbol"],
                             signal["side"],

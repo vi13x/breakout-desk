@@ -146,6 +146,23 @@ def test_opted_in_price_alert_is_queued_without_trading_or_sending_from_the_ui(r
     assert not api.calls and not sent
 
 
+@pytest.mark.parametrize(
+    "kind,expected",
+    [
+        ("live_signal_skipped", "сигнал пропущен"),
+        ("live_exit_queued", "выход"),
+    ],
+)
+def test_live_decisions_are_notified_to_the_owner(remote, monkeypatch, kind, expected):
+    control, api, sent = remote
+    monkeypatch.setattr(control, "snapshot", lambda: {"running": True})
+    control.notify({"type": kind, "symbol": "BTC", "reason": "нет свежего Walt"})
+    queued = control._notifications.get_nowait()
+    text = control._notification_text(queued)
+    assert expected in text and "нет свежего Walt" in text
+    assert not api.calls and not sent
+
+
 def test_disconnected_telegram_does_not_accumulate_price_alerts(remote, monkeypatch):
     control, api, sent = remote
     monkeypatch.setattr(control, "snapshot", lambda: {"running": False})

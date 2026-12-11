@@ -255,6 +255,8 @@ powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1
 - Каталог slippage 0,01 → 0,003; capital 10, notional 0,7, min pos 6.
 - Трей и браузер удалены; приложение запускается нормальным окном.
 - CI починен и зелёный.
+- Сигнал больше не теряется при кратковременной несвежести снимка Walt: `_auto_thread` ждёт
+  до 15 сек; пропуски и выходы приходят в Telegram как `live_signal_skipped`/`live_exit_queued`.
 
 ---
 
