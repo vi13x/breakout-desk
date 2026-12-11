@@ -24,6 +24,7 @@
 | `secret_store` / `telegram-secrets.json` | Резервный бэкенд секретов. | Используется на Linux. |
 | `pro.sqlite3` (+ `-wal`, `-shm`, `.lock`, `.health.json`) | Paper-ledger, события, health. | `state_identity` проверяется при каждом открытии. |
 | `live-actions.sqlite3` | Intent-log Walt: `actions`, `limits`. | Идемпотентность и счётчики. |
+| `live-skips.jsonl` | Причины пропущенных live-сигналов с классом ошибки. | Диагностика, не влияет на торговлю. |
 | `workbench/`, `paper-league/`, `logs/`, `webview-sessions/` | Исследования, лига, логи, профили webview. | Не трогать вручную без нужды. |
 
 ### Репозиторий

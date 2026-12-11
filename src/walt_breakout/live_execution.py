@@ -32,6 +32,7 @@ class LiveExecution:
     def __init__(self, client, data_dir, config, emit=None):
         self.client, self.config = client, config
         self.path = Path(data_dir) / "live-actions.sqlite3"
+        self.skip_log = self.path.parent / "live-skips.jsonl"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
         self._operation_lock = threading.RLock()
@@ -674,20 +675,24 @@ class LiveExecution:
                         else:
                             self.cancel(preview["id"])
                     except (ValueError, RuntimeError, OSError, KeyError, TypeError) as exc:
+                        detail = str(exc)[:300]
+                        error_class = type(exc).__name__
                         message = (
-                            str(exc)
+                            detail
                             if isinstance(exc, LiveBlocked)
-                            else "Не удалось проверить сигнал Walt"
+                            else f"Не удалось проверить сигнал Walt ({error_class}: {detail})"
                         )
                         with self._lock:
                             self._message = message
-                        self._emit(
-                            {
-                                "type": "live_signal_skipped",
-                                "symbol": signal.get("symbol"),
-                                "reason": message,
-                            }
-                        )
+                        event = {
+                            "type": "live_signal_skipped",
+                            "symbol": signal.get("symbol"),
+                            "reason": message,
+                            "error_class": error_class,
+                            "error": detail,
+                        }
+                        self._log_skip(event)
+                        self._emit(event)
                     finally:
                         self._signals.task_done()
 
@@ -701,6 +706,14 @@ class LiveExecution:
 
     def _db(self):
         return sqlite3.connect(self.path, timeout=5)
+
+    def _log_skip(self, event):
+        row = {"at_ms": millis(), **event}
+        try:
+            with self.skip_log.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(jsonable(row), ensure_ascii=False) + "\n")
+        except (OSError, ValueError, TypeError):
+            pass
 
     def _has_uncertain(self):
         with self._db() as db:
