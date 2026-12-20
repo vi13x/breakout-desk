@@ -61,7 +61,17 @@ class PortfolioClient:
                 ]
             }
         if name == "perps_latest_rate":
-            symbol = args["marketId"].removesuffix("-USD-PERP")
+            if "contractId" in args:
+                symbol = next(
+                    (
+                        c["base_asset"]
+                        for c in self.contracts
+                        if c["contract_id"] == args["contractId"]
+                    ),
+                    "ETH",
+                )
+            else:
+                symbol = args["marketId"].removesuffix("-USD-PERP")
             return {"rate": self.prices[symbol]}
         if name == "perps_list_orders":
             return {"orders": []}

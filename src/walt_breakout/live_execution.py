@@ -304,9 +304,7 @@ class LiveExecution:
                 raise LiveBlocked("У открытой позиции нет проверенных SL/TP")
             mark = entry
             if read_prices:
-                quote = self._read(
-                    "perps_latest_rate", {"marketId": p["contract_base_asset"] + "-USD-PERP"}
-                )
+                quote = self._latest_rate(p["contract_base_asset"], p.get("contract_id"))
                 mark = dec(quote["rate"])
             sign = Decimal(1) if p["side"] == "long" else Decimal(-1)
             if not (stop < target if sign == 1 else target < stop):
@@ -711,6 +709,15 @@ class LiveExecution:
                     raise
                 time.sleep(0.3)
 
+    def _latest_rate(self, symbol, contract_id=None):
+        """Walt's latest-rate schema requires a numeric contractId, not a market string."""
+        if contract_id is None:
+            contract = self._contracts.get(symbol)
+            contract_id = contract.get("contract_id") if contract else None
+        if contract_id is None:
+            raise LiveBlocked(f"Нет contractId Walt для {symbol}")
+        return self._read("perps_latest_rate", {"contractId": contract_id})
+
     def _db(self):
         return sqlite3.connect(self.path, timeout=5)
 
@@ -1062,7 +1069,7 @@ class LiveExecution:
                 if not isinstance(symbol, str) or not symbol:
                     continue
                 try:
-                    quote = self._read("perps_latest_rate", {"marketId": symbol + "-USD-PERP"})
+                    quote = self._latest_rate(symbol, p.get("contract_id"))
                     rate = dec(quote.get("rate")) if isinstance(quote, dict) else ZERO
                     if rate > 0:
                         marks[p.get("contract_id")] = str(rate)
@@ -1393,7 +1400,7 @@ class LiveExecution:
                 raise LiveBlocked("Не удалось проверить ожидающие заявки")
             if orders["orders"] and not manual_override:
                 raise LiveBlocked("По контракту уже есть ожидающая заявка")
-            rate = self._read("perps_latest_rate", {"marketId": symbol + "-USD-PERP"})
+            rate = self._latest_rate(symbol, contract["contract_id"])
             if (
                 signal_reference is not None
                 and abs(dec(rate["rate"]) / dec(signal_reference) - 1) * 10000
@@ -1619,7 +1626,7 @@ class LiveExecution:
             raise LiveBlocked("У позиции отсутствует защита. Укажите оба уровня SL и TP")
         effective_stop = dec(stop if stop not in (None, "") else original["stop"])
         effective_target = dec(target if target not in (None, "") else original["target"])
-        reference = dec(self._read("perps_latest_rate", {"marketId": symbol + "-USD-PERP"})["rate"])
+        reference = dec(self._latest_rate(symbol, contract["contract_id"])["rate"])
         long = position["side"] == "long"
         if min(effective_stop, effective_target, reference) <= 0 or not (
             effective_stop < reference < effective_target
@@ -1820,9 +1827,7 @@ class LiveExecution:
                     self._open_limits()
                     portfolio = self._portfolio(pending["public"]["symbol"], read_prices=True)
                     self._open_limits(portfolio["capital"])
-                latest = self._read(
-                    "perps_latest_rate", {"marketId": pending["public"]["symbol"] + "-USD-PERP"}
-                )
+                latest = self._latest_rate(pending["public"]["symbol"])
                 if (
                     abs(dec(latest["rate"]) / dec(pending["args"]["price"]) - 1) * 10000
                     > self.config.risk.max_entry_deviation_bps

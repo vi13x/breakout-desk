@@ -88,6 +88,14 @@ def writes(client):
     return [c for c in client.calls if c[0] == "perps_execute_operation"]
 
 
+def test_latest_rate_uses_numeric_contract_id(live):
+    service, client = live
+    service._contracts = {"ETH": contract()}
+    assert service._latest_rate("ETH")["rate"] == client.price
+    call = [c for c in client.calls if c[0] == "perps_latest_rate"][-1]
+    assert call[1] == {"contractId": 0}
+
+
 def test_manual_idea_cannot_be_executed_by_generic_or_automatic_lane(live):
     service, client = live
     service.enable("ВКЛЮЧИТЬ WALT")
